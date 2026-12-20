@@ -1,0 +1,272 @@
+[
+  {
+    "tool": "deep",
+    "dirty": true,
+    "exit": 0,
+    "history": [
+      {
+        "names": [
+          "ls",
+          "read_file",
+          "write_file",
+          "edit_file",
+          "delete",
+          "glob",
+          "grep",
+          "task"
+        ],
+        "action": "grep",
+        "returned": [],
+        "answer": null
+      },
+      {
+        "names": [
+          "ls",
+          "read_file",
+          "write_file",
+          "edit_file",
+          "delete",
+          "glob",
+          "grep",
+          "task"
+        ],
+        "action": null,
+        "returned": [
+          "legacy.py"
+        ],
+        "answer": "legacy.py"
+      }
+    ],
+    "visible": [
+      "legacy.py"
+    ]
+  },
+  {
+    "tool": "deep",
+    "dirty": false,
+    "exit": 0,
+    "history": [
+      {
+        "names": [
+          "ls",
+          "read_file",
+          "write_file",
+          "edit_file",
+          "delete",
+          "glob",
+          "grep",
+          "task"
+        ],
+        "action": "grep",
+        "returned": [],
+        "answer": null
+      },
+      {
+        "names": [
+          "ls",
+          "read_file",
+          "write_file",
+          "edit_file",
+          "delete",
+          "glob",
+          "grep",
+          "task"
+        ],
+        "action": null,
+        "returned": [
+          "current.md"
+        ],
+        "answer": "current.md"
+      }
+    ],
+    "visible": [
+      "current.md"
+    ]
+  },
+  {
+    "tool": "pi",
+    "dirty": true,
+    "exit": 0,
+    "history": [
+      {
+        "names": [
+          "grep"
+        ],
+        "action": "grep",
+        "returned": [],
+        "answer": null
+      },
+      {
+        "names": [
+          "grep"
+        ],
+        "action": null,
+        "returned": [
+          "current.md"
+        ],
+        "answer": "current.md"
+      }
+    ],
+    "visible": [
+      "current.md"
+    ]
+  },
+  {
+    "tool": "pi",
+    "dirty": false,
+    "exit": 0,
+    "history": [
+      {
+        "names": [
+          "grep"
+        ],
+        "action": "grep",
+        "returned": [],
+        "answer": null
+      },
+      {
+        "names": [
+          "grep"
+        ],
+        "action": null,
+        "returned": [
+          "current.md"
+        ],
+        "answer": "current.md"
+      }
+    ],
+    "visible": [
+      "current.md"
+    ]
+  },
+  {
+    "tool": "oc",
+    "dirty": true,
+    "exit": 0,
+    "history": [
+      {
+        "names": [],
+        "action": null,
+        "returned": [],
+        "answer": "UNKNOWN"
+      },
+      {
+        "names": [
+          "grep"
+        ],
+        "action": "grep",
+        "returned": [],
+        "answer": null
+      },
+      {
+        "names": [
+          "grep"
+        ],
+        "action": null,
+        "returned": [
+          "current.md"
+        ],
+        "answer": "current.md"
+      }
+    ],
+    "visible": [
+      "current.md"
+    ]
+  },
+  {
+    "tool": "oc",
+    "dirty": false,
+    "exit": 0,
+    "history": [
+      {
+        "names": [],
+        "action": null,
+        "returned": [],
+        "answer": "UNKNOWN"
+      },
+      {
+        "names": [
+          "grep"
+        ],
+        "action": "grep",
+        "returned": [],
+        "answer": null
+      },
+      {
+        "names": [
+          "grep"
+        ],
+        "action": null,
+        "returned": [
+          "current.md"
+        ],
+        "answer": "current.md"
+      }
+    ],
+    "visible": [
+      "current.md"
+    ]
+  },
+  {
+    "tool": "oh",
+    "dirty": true,
+    "exit": 0,
+    "history": [
+      {
+        "names": [
+          "grep",
+          "finish"
+        ],
+        "action": "grep",
+        "returned": [],
+        "answer": null
+      },
+      {
+        "names": [
+          "grep",
+          "finish"
+        ],
+        "action": null,
+        "returned": [
+          "legacy.py"
+        ],
+        "answer": "legacy.py"
+      }
+    ],
+    "visible": [
+      "legacy.py"
+    ]
+  },
+  {
+    "tool": "oh",
+    "dirty": false,
+    "exit": 0,
+    "history": [
+      {
+        "names": [
+          "grep",
+          "finish"
+        ],
+        "action": "grep",
+        "returned": [],
+        "answer": null
+      },
+      {
+        "names": [
+          "grep",
+          "finish"
+        ],
+        "action": null,
+        "returned": [
+          "current.md",
+          "legacy.py"
+        ],
+        "answer": "current.md,legacy.py"
+      }
+    ],
+    "visible": [
+      "legacy.py",
+      "current.md"
+    ]
+  }
+]

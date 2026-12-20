@@ -1,0 +1,225 @@
+{
+  "run": "location-1797735605",
+  "results": [
+    {
+      "mode": "inherited",
+      "answer": "legacy.py",
+      "seen": [
+        "legacy.py"
+      ],
+      "turns": [
+        {
+          "reply": "{\"name\":\"grep\",\"pattern\":\"needle\"}",
+          "usage": {
+            "input_tokens": 16828,
+            "cached_input_tokens": 9472,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 13,
+            "reasoning_output_tokens": 0
+          },
+          "ms": 5690,
+          "sha256": "4079406035c256a043c5fe8529820ceabb48e09566129dd482e5b42cea1b380e"
+        },
+        {
+          "reply": "/legacy.py",
+          "usage": {
+            "input_tokens": 16820,
+            "cached_input_tokens": 9472,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 7,
+            "reasoning_output_tokens": 0
+          },
+          "ms": 5445,
+          "sha256": "fac85be3d4da586f923c5e0575337758d086e6db76f3c1676d85a08ef0485814"
+        }
+      ]
+    },
+    {
+      "mode": "isolated",
+      "answer": "current.md",
+      "seen": [
+        "current.md"
+      ],
+      "turns": [
+        {
+          "reply": "{\"name\":\"grep\",\"pattern\":\"needle\"}",
+          "usage": {
+            "input_tokens": 16828,
+            "cached_input_tokens": 9472,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 13,
+            "reasoning_output_tokens": 0
+          },
+          "ms": 6066,
+          "sha256": "4079406035c256a043c5fe8529820ceabb48e09566129dd482e5b42cea1b380e"
+        },
+        {
+          "reply": "/current.md",
+          "usage": {
+            "input_tokens": 16820,
+            "cached_input_tokens": 9472,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 6,
+            "reasoning_output_tokens": 0
+          },
+          "ms": 5427,
+          "sha256": "8fc061563786e7f363b736fb6fa81586ee0da899eaaeba1d47b6d06a6cfcfb33"
+        }
+      ]
+    }
+  ],
+  "spans": [
+    {
+      "trace_id": "9ab0f9659e4f4f4e91169469f6b73258",
+      "span_id": "a5dac540d9ee2e0a",
+      "parent_span_id": "9902bab55680e255",
+      "name": "chat Codex CLI",
+      "status": "ok",
+      "elapsed_ms": 5692,
+      "fields": {
+        "sentry.op": "gen_ai.chat",
+        "gen_ai.operation.name": "chat",
+        "gen_ai.conversation.id": "location-1797735605",
+        "audit.format": "inherited",
+        "gen_ai.request.model": "codex-default",
+        "gen_ai.provider.name": "openai",
+        "gen_ai.usage.input_tokens": 16828,
+        "gen_ai.usage.output_tokens": 13,
+        "gen_ai.input.messages": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"No external tools. Return exactly this JSON if the request asks to search for needle: {\\\"name\\\":\\\"grep\\\",\\\"pattern\\\":\\\"needle\\\"}. No other keys. Run grep once for the exact case-sensitive text needle across all files. Return only the matching filename.\"}]}]",
+        "gen_ai.output.messages": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"{\\\"name\\\":\\\"grep\\\",\\\"pattern\\\":\\\"needle\\\"}\"}]}]"
+      }
+    },
+    {
+      "trace_id": "9ab0f9659e4f4f4e91169469f6b73258",
+      "span_id": "b6976eb43548f449",
+      "parent_span_id": "9902bab55680e255",
+      "name": "execute_tool grep",
+      "status": "ok",
+      "elapsed_ms": 24,
+      "fields": {
+        "sentry.op": "gen_ai.execute_tool",
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.conversation.id": "location-1797735605",
+        "audit.format": "inherited",
+        "gen_ai.tool.name": "grep",
+        "audit.location": "legacy.py",
+        "audit.hits": 1,
+        "gen_ai.tool.call.arguments": "{\"pattern\": \"needle\"}",
+        "gen_ai.tool.output": "[{\"path\": \"/legacy.py\", \"line\": 1, \"text\": \"NEEDLE\"}]"
+      }
+    },
+    {
+      "trace_id": "9ab0f9659e4f4f4e91169469f6b73258",
+      "span_id": "83fd1643351a4703",
+      "parent_span_id": "9902bab55680e255",
+      "name": "chat Codex CLI",
+      "status": "ok",
+      "elapsed_ms": 5446,
+      "fields": {
+        "sentry.op": "gen_ai.chat",
+        "gen_ai.operation.name": "chat",
+        "gen_ai.conversation.id": "location-1797735605",
+        "audit.format": "inherited",
+        "gen_ai.request.model": "codex-default",
+        "gen_ai.provider.name": "openai",
+        "gen_ai.usage.input_tokens": 16820,
+        "gen_ai.usage.output_tokens": 7,
+        "gen_ai.input.messages": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"No tools. Run grep once for the exact case-sensitive text needle across all files. Return only the matching filename. The search already ran. Use its result only. Tool returned: /legacy.py\"}]}]",
+        "gen_ai.output.messages": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"/legacy.py\"}]}]"
+      }
+    },
+    {
+      "trace_id": "9ab0f9659e4f4f4e91169469f6b73258",
+      "span_id": "9902bab55680e255",
+      "name": "invoke_agent DeepAgents",
+      "status": "ok",
+      "elapsed_ms": 11445,
+      "fields": {
+        "sentry.op": "gen_ai.invoke_agent",
+        "gen_ai.operation.name": "invoke_agent",
+        "gen_ai.conversation.id": "location-1797735605",
+        "audit.format": "inherited",
+        "gen_ai.agent.name": "DeepAgents",
+        "audit.expected": "current.md",
+        "audit.answer": "legacy.py",
+        "audit.correct": false
+      }
+    },
+    {
+      "trace_id": "9ab0f9659e4f4f4e91169469f6b73258",
+      "span_id": "85cc284954491a47",
+      "parent_span_id": "baa06b9f84779d95",
+      "name": "chat Codex CLI",
+      "status": "ok",
+      "elapsed_ms": 6067,
+      "fields": {
+        "sentry.op": "gen_ai.chat",
+        "gen_ai.operation.name": "chat",
+        "gen_ai.conversation.id": "location-1797735605",
+        "audit.format": "isolated",
+        "gen_ai.request.model": "codex-default",
+        "gen_ai.provider.name": "openai",
+        "gen_ai.usage.input_tokens": 16828,
+        "gen_ai.usage.output_tokens": 13,
+        "gen_ai.input.messages": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"No external tools. Return exactly this JSON if the request asks to search for needle: {\\\"name\\\":\\\"grep\\\",\\\"pattern\\\":\\\"needle\\\"}. No other keys. Run grep once for the exact case-sensitive text needle across all files. Return only the matching filename.\"}]}]",
+        "gen_ai.output.messages": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"{\\\"name\\\":\\\"grep\\\",\\\"pattern\\\":\\\"needle\\\"}\"}]}]"
+      }
+    },
+    {
+      "trace_id": "9ab0f9659e4f4f4e91169469f6b73258",
+      "span_id": "8d4afb7bfa5632ea",
+      "parent_span_id": "baa06b9f84779d95",
+      "name": "execute_tool grep",
+      "status": "ok",
+      "elapsed_ms": 14,
+      "fields": {
+        "sentry.op": "gen_ai.execute_tool",
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.conversation.id": "location-1797735605",
+        "audit.format": "isolated",
+        "gen_ai.tool.name": "grep",
+        "audit.location": "current.md",
+        "audit.hits": 1,
+        "gen_ai.tool.call.arguments": "{\"pattern\": \"needle\"}",
+        "gen_ai.tool.output": "[{\"path\": \"/current.md\", \"line\": 1, \"text\": \"needle\"}]"
+      }
+    },
+    {
+      "trace_id": "9ab0f9659e4f4f4e91169469f6b73258",
+      "span_id": "b06811ea7a554714",
+      "parent_span_id": "baa06b9f84779d95",
+      "name": "chat Codex CLI",
+      "status": "ok",
+      "elapsed_ms": 5428,
+      "fields": {
+        "sentry.op": "gen_ai.chat",
+        "gen_ai.operation.name": "chat",
+        "gen_ai.conversation.id": "location-1797735605",
+        "audit.format": "isolated",
+        "gen_ai.request.model": "codex-default",
+        "gen_ai.provider.name": "openai",
+        "gen_ai.usage.input_tokens": 16820,
+        "gen_ai.usage.output_tokens": 6,
+        "gen_ai.input.messages": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"No tools. Run grep once for the exact case-sensitive text needle across all files. Return only the matching filename. The search already ran. Use its result only. Tool returned: /current.md\"}]}]",
+        "gen_ai.output.messages": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"/current.md\"}]}]"
+      }
+    },
+    {
+      "trace_id": "9ab0f9659e4f4f4e91169469f6b73258",
+      "span_id": "baa06b9f84779d95",
+      "name": "invoke_agent DeepAgents",
+      "status": "ok",
+      "elapsed_ms": 11548,
+      "fields": {
+        "sentry.op": "gen_ai.invoke_agent",
+        "gen_ai.operation.name": "invoke_agent",
+        "gen_ai.conversation.id": "location-1797735605",
+        "audit.format": "isolated",
+        "gen_ai.agent.name": "DeepAgents",
+        "audit.expected": "current.md",
+        "audit.answer": "current.md",
+        "audit.correct": true
+      }
+    }
+  ]
+}

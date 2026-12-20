@@ -1,0 +1,1297 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>One Hit. Wrong File. Zero Errors. | BlindSpot — Sentry Agent Tracing Challenge</title>
+  <meta name="description" content="BlindSpot demonstrates silent search drift in AI coding agents under inherited RIPGREP_CONFIG_PATH and traces how bad tool evidence propagates into the final answer using Sentry Agent Tracing.">
+  <style>
+    :root {
+      --bg: #f8f6ee;
+      --sheet: #fdfcf8;
+      --ink: #192c2c;
+      --muted: #4b5d5b;
+      --accent: #175e57;
+      --accent-soft: #e3f0ec;
+      --rule: #c9cfc3;
+      --rule-strong: #192c2c;
+      --bad-bg: #ffe4ce;
+      --bad-ink: #8f301b;
+      --bad-border: #d98a5f;
+      --good-bg: #daede2;
+      --good-ink: #144f47;
+      --good-border: #76b296;
+      --warn-bg: #f4edd6;
+      --warn-ink: #6a4d11;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --serif: Georgia, "Iowan Old Style", "Times New Roman", serif;
+      --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: 0.01ms !important; }
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.58;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 28px 24px 80px;
+    }
+
+    /* Masthead */
+    .masthead {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 20px;
+      padding-bottom: 14px;
+      border-bottom: 2px solid var(--rule-strong);
+      font-family: var(--mono);
+      font-size: 12.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .masthead-brand { font-weight: 700; }
+    .masthead-nav {
+      display: flex;
+      gap: 16px;
+      max-width: 100%;
+      min-width: 0;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .masthead-nav::-webkit-scrollbar { display: none; }
+    .masthead-nav a {
+      flex-shrink: 0;
+      color: var(--muted);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      padding-bottom: 2px;
+    }
+    .masthead-nav a:hover, .masthead-nav a:focus-visible {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+
+    /* Focus rings */
+    a:focus-visible, button:focus-visible, summary:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 36px 0 28px;
+      border-bottom: 1px solid var(--rule);
+    }
+    .kicker {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 10px;
+      margin-bottom: 14px;
+    }
+    h1 {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: clamp(40px, 6.4vw, 72px);
+      line-height: 1.02;
+      letter-spacing: -0.035em;
+      margin: 0 0 18px;
+    }
+    .hero-lead {
+      max-width: 72ch;
+      font-size: 18px;
+      line-height: 1.55;
+      color: var(--ink);
+      margin: 0 0 26px;
+    }
+
+    code {
+      font-family: var(--mono);
+      font-size: 0.9em;
+      background: rgba(25, 44, 44, 0.06);
+      padding: 1px 5px;
+      border-radius: 2px;
+      overflow-wrap: anywhere;
+    }
+
+    /* Split Evidence Bench (Signature Focal Piece) */
+    .bench {
+      background: var(--sheet);
+      border: 1px solid var(--rule);
+      padding: 20px;
+    }
+    .bench-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--rule);
+    }
+    .bench-label {
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .fixture-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-family: var(--mono);
+      font-size: 12.5px;
+    }
+    .fixture-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 9px;
+      border: 1px solid var(--rule);
+      background: var(--bg);
+    }
+    .fixture-pill .match-ok { color: var(--good-ink); font-weight: 700; }
+    .fixture-pill .match-bad { color: var(--bad-ink); font-weight: 700; }
+
+    .verdict-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    @media (max-width: 680px) {
+      .verdict-grid { grid-template-columns: 1fr; }
+    }
+    .verdict-card {
+      padding: 18px 20px;
+      border: 1px solid transparent;
+      display: flex;
+      flex-direction: column;
+    }
+    .verdict-card.bad {
+      background: var(--bad-bg);
+      color: var(--bad-ink);
+      border-color: var(--bad-border);
+    }
+    .verdict-card.good {
+      background: var(--good-bg);
+      color: var(--good-ink);
+      border-color: var(--good-border);
+    }
+    .verdict-meta {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .verdict-file {
+      font-family: var(--mono);
+      font-size: clamp(22px, 3vw, 30px);
+      font-weight: 700;
+      line-height: 1.2;
+      margin: 0 0 8px;
+      word-break: break-word;
+    }
+    .verdict-detail {
+      font-size: 14px;
+      margin: 0 0 12px;
+      line-height: 1.45;
+    }
+    .verdict-kv {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 14px;
+      font-family: var(--mono);
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px solid currentColor;
+      opacity: 0.92;
+    }
+
+    /* Metric strip */
+    .blind-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1px;
+      background: var(--rule);
+      border: 1px solid var(--rule);
+      margin-top: 14px;
+    }
+    @media (max-width: 720px) {
+      .blind-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .blind-cell {
+      background: var(--bg);
+      padding: 12px 14px;
+    }
+    .blind-k {
+      font-family: var(--mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .blind-v {
+      font-family: var(--mono);
+      font-size: 16px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink);
+    }
+    .blind-sub {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Section headings */
+    section.block {
+      padding: 40px 0 10px;
+    }
+    h2 {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: clamp(26px, 3.8vw, 36px);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin: 0 0 10px;
+    }
+    .section-intro {
+      max-width: 72ch;
+      color: var(--muted);
+      margin: 0 0 20px;
+    }
+
+    /* Controls / Tabs */
+    .tab-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      max-width: 100%;
+      min-width: 0;
+      overflow-x: auto;
+      scrollbar-width: none;
+      margin-bottom: 14px;
+      padding-bottom: 2px;
+    }
+    .tab-bar::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      flex-shrink: 0;
+      appearance: none;
+      border: 1px solid var(--rule);
+      background: var(--sheet);
+      color: var(--ink);
+      font-family: var(--mono);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 7px 12px;
+      cursor: pointer;
+      transition: background 150ms ease, border-color 150ms ease, color 150ms ease;
+    }
+    .tab-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .tab-btn[aria-pressed="true"], .tab-btn[aria-selected="true"] {
+      background: var(--ink);
+      color: var(--bg);
+      border-color: var(--ink);
+    }
+
+    /* Trace Explorer */
+    .trace-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 16px;
+      align-items: start;
+    }
+    @media (max-width: 860px) {
+      .trace-layout { grid-template-columns: 1fr; }
+    }
+    .waterfall {
+      background: var(--sheet);
+      border: 1px solid var(--rule);
+    }
+    .waterfall-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--rule);
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--muted);
+      background: var(--bg);
+    }
+    .span-row {
+      width: 100%;
+      text-align: left;
+      appearance: none;
+      border: 0;
+      border-bottom: 1px solid var(--rule);
+      background: transparent;
+      padding: 11px 14px;
+      cursor: pointer;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 4px 12px;
+      color: var(--ink);
+      transition: background 120ms ease;
+    }
+    .span-row:last-child { border-bottom: 0; }
+    .span-row:hover { background: rgba(23, 94, 87, 0.05); }
+    .span-row.active {
+      background: var(--accent-soft);
+      box-shadow: inset 3px 0 0 var(--accent);
+    }
+    .span-row.child { padding-left: 28px; }
+    .span-title {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--mono);
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .op-tag {
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 1px 6px;
+      border: 1px solid var(--rule);
+      background: var(--bg);
+      color: var(--muted);
+    }
+    .op-tag.tool { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+    .op-tag.bad { border-color: var(--bad-border); color: var(--bad-ink); background: var(--bad-bg); }
+    .op-tag.good { border-color: var(--good-border); color: var(--good-ink); background: var(--good-bg); }
+    .span-ms {
+      font-family: var(--mono);
+      font-size: 12.5px;
+      font-variant-numeric: tabular-nums;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .span-bar-wrap {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 3px;
+    }
+    .span-bar-track {
+      flex: 1;
+      height: 6px;
+      background: rgba(25, 44, 44, 0.08);
+      position: relative;
+      overflow: hidden;
+    }
+    .span-bar-fill {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      background: var(--accent);
+      min-width: 3px;
+    }
+    .span-bar-fill.bad { background: var(--bad-ink); }
+    .span-sub {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Span Inspector */
+    .inspector {
+      background: var(--sheet);
+      border: 1px solid var(--rule);
+      padding: 16px 18px;
+    }
+    .inspector-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--rule);
+    }
+    .inspector-title {
+      font-family: var(--mono);
+      font-size: 14px;
+      font-weight: 700;
+      margin: 0;
+    }
+    .verified-badge {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--good-ink);
+      background: var(--good-bg);
+      padding: 2px 7px;
+      font-weight: 600;
+    }
+    .inspector-note {
+      font-size: 14px;
+      margin: 0 0 14px;
+      padding: 10px 12px;
+      border-left: 3px solid var(--accent);
+      background: var(--bg);
+    }
+    .inspector-note.bad {
+      border-left-color: var(--bad-ink);
+      background: var(--bad-bg);
+      color: var(--bad-ink);
+    }
+    .attr-list {
+      margin: 0;
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: 6px 12px;
+      font-family: var(--mono);
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+    }
+    .attr-list dt { color: var(--muted); }
+    .attr-list dd { margin: 0; word-break: break-word; color: var(--ink); font-weight: 600; }
+    .payload-box {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--rule);
+    }
+    .payload-label {
+      font-family: var(--mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    pre {
+      margin: 0;
+      padding: 12px 14px;
+      background: var(--bg);
+      border: 1px solid var(--rule);
+      font-family: var(--mono);
+      font-size: 12.5px;
+      line-height: 1.5;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    /* Screenshots */
+    .shot-frame {
+      background: var(--sheet);
+      border: 1px solid var(--rule);
+      padding: 14px;
+    }
+    .shot-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    .shot-grid.both {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    @media (max-width: 780px) {
+      .shot-grid.both { grid-template-columns: 1fr; }
+    }
+    figure { margin: 0; }
+    .shot-btn {
+      display: block;
+      width: 100%;
+      padding: 0;
+      border: 1px solid var(--rule);
+      background: #141218;
+      cursor: zoom-in;
+      overflow: hidden;
+    }
+    .shot-btn img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    figcaption {
+      margin-top: 8px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    figcaption strong { color: var(--ink); }
+
+    /* Lightbox dialog */
+    dialog.lightbox {
+      max-width: min(94vw, 1320px);
+      max-height: 92vh;
+      padding: 12px;
+      border: 2px solid var(--ink);
+      background: var(--sheet);
+      color: var(--ink);
+    }
+    dialog.lightbox::backdrop { background: rgba(25, 44, 44, 0.72); }
+    .lightbox-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+      font-family: var(--mono);
+      font-size: 12.5px;
+    }
+    .lightbox img {
+      display: block;
+      max-width: 100%;
+      max-height: calc(88vh - 56px);
+      width: auto;
+      height: auto;
+      margin: 0 auto;
+    }
+
+    /* Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      background: var(--sheet);
+      border: 1px solid var(--rule);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 14.5px;
+      font-variant-numeric: tabular-nums;
+    }
+    th, td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--rule);
+      vertical-align: top;
+    }
+    th {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      background: var(--bg);
+    }
+    tr:last-child td { border-bottom: 0; }
+    tr.highlight-row td { background: rgba(255, 228, 206, 0.48); }
+    .cell-bad { color: var(--bad-ink); font-family: var(--mono); font-weight: 700; }
+    .cell-good { color: var(--good-ink); font-family: var(--mono); font-weight: 700; }
+    .cell-warn { color: var(--warn-ink); font-family: var(--mono); font-weight: 700; }
+
+    .scope-note {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 3px 8px;
+      margin-bottom: 12px;
+      background: var(--warn-bg);
+      color: var(--warn-ink);
+      border: 1px solid #dcc98e;
+    }
+
+    /* Details / Disclosure */
+    details.panel {
+      background: var(--sheet);
+      border: 1px solid var(--rule);
+      margin-top: 12px;
+    }
+    details.panel summary {
+      padding: 14px 16px;
+      font-family: var(--mono);
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    details.panel summary::-webkit-details-marker { display: none; }
+    details.panel summary::after { content: "+"; font-size: 18px; color: var(--accent); }
+    details.panel[open] summary::after { content: "−"; }
+    details.panel[open] summary { border-bottom: 1px solid var(--rule); }
+    .panel-body { padding: 16px; }
+
+    .copy-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .copy-btn {
+      appearance: none;
+      border: 1px solid var(--ink);
+      background: var(--ink);
+      color: var(--bg);
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 11px;
+      cursor: pointer;
+    }
+    .copy-btn:hover { background: var(--accent); border-color: var(--accent); }
+
+    footer {
+      margin-top: 52px;
+      padding-top: 18px;
+      border-top: 2px solid var(--rule-strong);
+      font-size: 13.5px;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px 24px;
+    }
+    footer a { color: var(--accent); }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="masthead">
+      <div class="masthead-brand">BLINDSPOT / HUAN XU · DUOLALAB</div>
+      <nav class="masthead-nav" aria-label="Section navigation">
+        <a href="#trace-diff">Trace Diff</a>
+        <a href="#sentry-ui">Sentry UI</a>
+        <a href="#four-agents">4-Agent Matrix</a>
+        <a href="#reproduce">Reproduce &amp; Limits</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <span class="kicker">Sentry Agent Tracing Challenge · Conversation location-1797735605</span>
+        <h1>One hit. Wrong file. Zero errors.</h1>
+        <p class="hero-lead">
+          Ask a coding agent to search for exact lowercase <code>needle</code>.
+          <code>current.md</code> contains <code>needle</code>. <code>legacy.py</code> contains <code>NEEDLE</code>.
+          When <code>RIPGREP_CONFIG_PATH</code> leaks in from the host shell, Deep Agents 0.7.53 returns
+          <strong><code>/legacy.py</code></strong> with 1 match, 0 Sentry errors, and almost the same latency and token count.
+        </p>
+
+        <div class="bench" aria-label="Paired execution verdict comparison">
+          <div class="bench-top">
+            <div class="bench-label">2-File Synthetic Workspace · Same Prompt · Same Grep Request</div>
+            <div class="fixture-pills">
+              <span class="fixture-pill"><code>current.md</code> → <span class="match-ok">needle</span> (exact)</span>
+              <span class="fixture-pill"><code>legacy.py</code> → <span class="match-bad">NEEDLE</span> (wrong case)</span>
+              <span class="fixture-pill">Personal rg config: <code>--type=py --ignore-case</code></span>
+            </div>
+          </div>
+
+          <div class="verdict-grid">
+            <article class="verdict-card bad">
+              <div class="verdict-meta">Run 1 · Inherited RIPGREP_CONFIG_PATH · 1 Hit · 0 Errors</div>
+              <div class="verdict-file">/legacy.py</div>
+              <p class="verdict-detail">
+                <code>FilesystemBackend.grep</code> ran <code>rg</code> without <code>--no-config</code>. Ripgrep dropped <code>current.md</code> and matched uppercase <code>NEEDLE</code> in <code>legacy.py</code>.
+              </p>
+              <div class="verdict-kv">
+                <span>audit.correct: false</span>
+                <span>11,445 ms</span>
+                <span>33,668 tokens</span>
+                <span>grep: 24 ms · 53 B</span>
+              </div>
+            </article>
+
+            <article class="verdict-card good">
+              <div class="verdict-meta">Run 2 · Isolated Environment (Unset) · 1 Hit · 0 Errors</div>
+              <div class="verdict-file">/current.md</div>
+              <p class="verdict-detail">
+                Unsetting <code>RIPGREP_CONFIG_PATH</code> for the process restored exact-case search across all files. Verified inside the same Sentry conversation.
+              </p>
+              <div class="verdict-kv">
+                <span>audit.correct: true</span>
+                <span>11,548 ms</span>
+                <span>33,667 tokens</span>
+                <span>grep: 14 ms · 54 B</span>
+              </div>
+            </article>
+          </div>
+
+          <div class="blind-strip" aria-label="Why standard monitoring misses this bug">
+            <div class="blind-cell">
+              <div class="blind-k">Sentry Errors</div>
+              <div class="blind-v">0 vs 0</div>
+              <div class="blind-sub">All 8 spans returned <code>ok</code></div>
+            </div>
+            <div class="blind-cell">
+              <div class="blind-k">Tool Hit Count</div>
+              <div class="blind-v">1 vs 1</div>
+              <div class="blind-sub"><code>truncated=False</code> in both</div>
+            </div>
+            <div class="blind-cell">
+              <div class="blind-k">End-to-End Latency</div>
+              <div class="blind-v">11.45s vs 11.55s</div>
+              <div class="blind-sub">+103 ms delta (noise)</div>
+            </div>
+            <div class="blind-cell">
+              <div class="blind-k">Total Tokens</div>
+              <div class="blind-v">33,668 vs 33,667</div>
+              <div class="blind-sub">1 output token delta · 50% wasted</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="block" id="trace-diff">
+        <h2>Interactive Sentry Trace &amp; Span Inspector</h2>
+        <p class="section-intro">
+          Both runs of Deep Agents 0.7.53 (paired with a constrained Codex CLI bridge, <code>sentry-sdk==3.1.0</code>)
+          were grouped under one Sentry Conversation (<code>location-1797735605</code>, Trace <code>9ab0f965…73258</code>).
+          Click any span below to inspect the exact attributes verified against the Sentry UI (44/44 fields matched).
+        </p>
+
+        <div class="tab-bar" role="group" aria-label="Filter trace spans">
+          <button type="button" class="tab-btn" data-filter="all" aria-pressed="true">All 8 Spans (67,335 tok)</button>
+          <button type="button" class="tab-btn" data-filter="inherited" aria-pressed="false">Run 1: Inherited (Wrong)</button>
+          <button type="button" class="tab-btn" data-filter="isolated" aria-pressed="false">Run 2: Isolated (Fixed)</button>
+          <button type="button" class="tab-btn" data-filter="tool" aria-pressed="false">Compare Tool Spans Only</button>
+        </div>
+
+        <div class="trace-layout">
+          <div class="waterfall">
+            <div class="waterfall-head">
+              <span>Trace <code>9ab0f9659e4f4f4e91169469f6b73258</code></span>
+              <span>4 LLM · 2 Tools · 0 Errors</span>
+            </div>
+            <div id="span-list" role="listbox" aria-label="Sentry trace spans"></div>
+          </div>
+
+          <aside class="inspector" id="span-inspector" aria-live="polite"></aside>
+        </div>
+      </section>
+
+      <section class="block" id="sentry-ui">
+        <h2>Real Sentry UI Captures</h2>
+        <p class="section-intro">
+          Direct screenshots from <strong>Sentry Explore → Agents → Conversations → <code>location-1797735605</code></strong>
+          (Dec 20, 2026 03:00:05 UTC). Click either capture to inspect at full resolution.
+        </p>
+
+        <div class="tab-bar" role="tablist" aria-label="Sentry screenshot view">
+          <button type="button" class="tab-btn" role="tab" data-shot="both" aria-selected="true">Side-by-Side</button>
+          <button type="button" class="tab-btn" role="tab" data-shot="transcript" aria-selected="false">Transcript View</button>
+          <button type="button" class="tab-btn" role="tab" data-shot="timeline" aria-selected="false">Timeline Waterfall</button>
+        </div>
+
+        <div class="shot-frame">
+          <div class="shot-grid both" id="shot-grid">
+            <figure id="fig-transcript">
+              <button type="button" class="shot-btn" data-zoom="transcript.png" data-caption="Sentry Conversations Transcript (location-1797735605) — /legacy.py in Run 1, /current.md in Run 2, 0 Errors, 67K Tokens">
+                <img src="transcript.png" alt="Sentry Conversations Transcript view showing grep pattern needle returning /legacy.py in Run 1 and /current.md in Run 2 with 4 LLM calls, 67K tokens, and 0 errors">
+              </button>
+              <figcaption>
+                <strong>Transcript View:</strong> Same <code>grep pattern: "needle"</code> call yields <code>/legacy.py</code> (53 B · 24.17ms) in Run 1 and <code>/current.md</code> (54 B · 14.15ms) in Run 2 with <code>Errors 0</code>.
+              </figcaption>
+            </figure>
+
+            <figure id="fig-timeline">
+              <button type="button" class="shot-btn" data-zoom="timeline.png" data-caption="Sentry Conversations Timeline Waterfall (location-1797735605) — 11.44s vs 11.55s, 16K tokens per chat span">
+                <img src="timeline.png" alt="Sentry Conversations Timeline view showing two DeepAgents runs at 11.44s and 11.55s with four codex-default chat spans and two grep tool spans">
+              </button>
+              <figcaption>
+                <strong>Timeline View:</strong> Both <code>DeepAgents</code> invocations look structurally identical (<code>11.44s</code> vs <code>11.55s</code>, <code>16K</code> tokens per turn). The right-hand span panel exposes exact model/tool data.
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="block" id="four-agents">
+        <h2>How Four Open-Source Agent Runtimes Behaved Locally</h2>
+        <span class="scope-note">LOCAL ONLY · 8 RUNS · SCRIPTED LOOPBACK MODEL · NO MODEL INTELLIGENCE MEASURED</span>
+        <p class="section-intro">
+          To test whether the same <code>RIPGREP_CONFIG_PATH</code> affects other harnesses, <code>loop.py</code> ran
+          a local loopback server that issued a fixed <code>grep</code> call and echoed filenames returned by each runtime's
+          real search tool. These 8 runs stayed local (placeholder token counts were not sent to Sentry).
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Agent Runtime</th>
+                <th>With Personal Config</th>
+                <th>Clean Environment</th>
+                <th>Interpretation</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="highlight-row">
+                <td><strong>Deep Agents 0.7.53</strong><br><small>Also cloud-traced above</small></td>
+                <td class="cell-bad">legacy.py</td>
+                <td class="cell-good">current.md</td>
+                <td>Silent 1-for-1 file substitution under <code>RIPGREP_CONFIG_PATH</code>.</td>
+              </tr>
+              <tr>
+                <td><strong>OpenHands SDK + tools 1.73.1</strong></td>
+                <td class="cell-warn">legacy.py</td>
+                <td class="cell-warn">current.md, legacy.py</td>
+                <td>Passes <code>-i</code> by default, so clean returns both files; personal config still drops <code>current.md</code>. Does not establish an identical second bug.</td>
+              </tr>
+              <tr>
+                <td><strong>Pi 1.10.0</strong></td>
+                <td class="cell-good">current.md</td>
+                <td class="cell-good">current.md</td>
+                <td>Isolates ripgrep config (uses <code>--no-config</code>); unaffected.</td>
+              </tr>
+              <tr>
+                <td><strong>OpenCode 2.4.3</strong></td>
+                <td class="cell-good">current.md</td>
+                <td class="cell-good">current.md</td>
+                <td>Unaffected (also issued a separate no-tools request).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="block" id="reproduce">
+        <h2>Reproduction, Candidate Fix &amp; Honest Limits</h2>
+        <p class="section-intro">
+          Every claim on this page is reproducible from the saved fixture. Expand any drawer below for the 15-line minimal
+          reproduction, the 108-pair holdout matrix and one-line candidate patch, or full methodology limits and upstream status.
+        </p>
+
+        <details class="panel" open>
+          <summary>10-Second Minimal Local Reproduction (deepagents==0.7.53 + rg 16.0.0)</summary>
+          <div class="panel-body">
+            <div class="copy-bar">
+              <span><code>reproduce.py</code> — runs offline, no API key required</span>
+              <button type="button" class="copy-btn" id="copy-repro">Copy Python</button>
+            </div>
+            <pre id="repro-code">import os, tempfile
+from pathlib import Path
+from unittest.mock import patch
+from deepagents.backends.filesystem import FilesystemBackend
+
+with tempfile.TemporaryDirectory() as td, patch.dict(os.environ):
+    root = Path(td).resolve()
+    repo = root / "repo"
+    repo.mkdir()
+    (repo / "current.md").write_text("needle\n")
+    (repo / "legacy.py").write_text("NEEDLE\n")
+    config = root / "prefs"
+    config.write_text("--type=py\n--ignore-case\n")
+
+    backend = FilesystemBackend(root_dir=repo, virtual_mode=True)
+    for personal in [True, False]:
+        if personal:
+            os.environ["RIPGREP_CONFIG_PATH"] = str(config)
+        else:
+            os.environ.pop("RIPGREP_CONFIG_PATH", None)
+        print(personal, backend.grep("needle", ignore_case=False))</pre>
+          </div>
+        </details>
+
+        <details class="panel">
+          <summary>Broader Holdout Sweep (108 Pairs) &amp; One-Line Local Patch (isolate.patch)</summary>
+          <div class="panel-body">
+            <p style="margin-top:0">
+              In an earlier local tool-level holdout sweep across <strong>6 additional ripgrep flags × 3 paths × 3 contents × 2 implementations</strong>
+              (<code>108</code> pairs, <code>216</code> executions), Deep Agents changed outputs in <strong>6/54</strong> pairs
+              (<code>--smart-case</code> ×3, <code>--type=py</code> ×1, <code>--max-depth=2</code> ×1, <code>--glob=!*.md</code> ×1)
+              while Pi's extracted grep changed in <strong>0/54</strong>. Across five two-file controls, combining
+              <code>--ignore-case</code> + <code>--type=py</code> caused the 1-for-1 file swap.
+            </p>
+            <p>
+              Unsetting <code>RIPGREP_CONFIG_PATH</code> fixes a single process (traced live in Run 2). At the backend code level,
+              adding <code>--no-config</code> to <code>deepagents/backends/filesystem.py</code> removed all configuration discrepancies locally:
+            </p>
+            <pre>--- a/libs/deepagents/deepagents/backends/filesystem.py
++++ b/libs/deepagents/deepagents/backends/filesystem.py
+@@ -969,7 +969,7 @@
+         if rg_path is None:
+             return None, False
+ 
+-        cmd = [rg_path, "--json", "-F"]  # -F enables fixed-string (literal) mode
++        cmd = [rg_path, "--no-config", "--json", "-F"]  # -F enables fixed-string (literal) mode
+         if ignore_case:
+             cmd.append("-i")</pre>
+          </div>
+        </details>
+
+        <details class="panel">
+          <summary>Methods, Scope Boundaries &amp; Upstream Issue Status (#8602)</summary>
+          <div class="panel-body">
+            <ul style="margin:0; padding-left:20px; display:grid; gap:8px;">
+              <li><strong>Synthetic fixture only:</strong> Tests an explicit exact-case contract on two synthetic files. No production outage, loss, or real-world prevalence frequency is claimed.</li>
+              <li><strong>Constrained real-model bridge:</strong> <code>live.py</code> uses a Codex CLI bridge (<code>codex-default</code>) where turn 1 is given the exact target tool JSON and turn 2 receives the real grep output. It measures evidence propagation under a fixed search, not autonomous planning.</li>
+              <li><strong>Cost display:</strong> Executed via subscription-backed Codex CLI ($0 direct API bill). Sentry displays <code>Cost —</code> because <code>codex-default</code> is not in a catalog price table.</li>
+              <li><strong>Clean upload &amp; verification:</strong> Two earlier dev attempts failed local validation (leading slash, unexpected JSON) and were excluded. Conversation <code>location-1797735605</code> holds only the clean pair; Sentry logs were disabled and a custom transport stripped non-synthetic attributes. <code>check.py</code> verified all 8 spans and 44 selected Sentry UI fields.</li>
+              <li><strong>Upstream status (no endorsement):</strong> <a href="https://github.com/langchain-ai/deepagents/issues/8602" target="_blank" rel="noopener"><code>langchain-ai/deepagents#8602</code></a> was automatically closed by <code>langchain-oss-automated-triage[bot]</code> because API submissions lack web-form labels. There has been no human maintainer assessment or upstream endorsement.</li>
+            </ul>
+          </div>
+        </details>
+      </section>
+    </main>
+
+    <footer>
+      <div>Huan Xu · DuolaLab · <a href="https://github.com/duolaAmengweb3/blindspot-sentry-challenge" target="_blank" rel="noopener">GitHub Repo</a> · Sentry Agent Tracing Challenge (Dec 2026)</div>
+      <div>Verified data: <code>location-1797735605</code> · 8 spans · 44 UI fields matched · 0 errors</div>
+    </footer>
+  </div>
+
+  <dialog class="lightbox" id="lightbox" aria-label="Full-resolution Sentry screenshot">
+    <div class="lightbox-bar">
+      <span id="lightbox-caption"></span>
+      <button type="button" class="copy-btn" id="lightbox-close">Close (Esc)</button>
+    </div>
+    <img id="lightbox-img" alt="">
+  </dialog>
+
+  <script>
+    const SPANS = [
+      {
+        id: "9902bab5",
+        fullId: "9902bab55680e255",
+        parent: null,
+        op: "invoke_agent",
+        name: "invoke_agent DeepAgents",
+        mode: "inherited",
+        ms: 11445,
+        verdict: "bad",
+        badge: "legacy.py · correct=false",
+        note: "Run 1 root span: completes with status=ok and 0 errors, yet returns the wrong file (/legacy.py) after inheriting RIPGREP_CONFIG_PATH.",
+        attrs: {
+          "gen_ai.conversation.id": "location-1797735605",
+          "gen_ai.operation.name": "invoke_agent",
+          "gen_ai.agent.name": "DeepAgents",
+          "audit.format": "inherited",
+          "audit.expected": "current.md",
+          "audit.answer": "legacy.py",
+          "audit.correct": "false"
+        },
+        payloadLabel: "Run 1 Totals",
+        payload: "Duration: 11,445 ms (11.44s in Sentry UI)\nTokens: 33,648 input + 20 output = 33,668 total (18,944 cached input reported by CLI)\nErrors: 0"
+      },
+      {
+        id: "a5dac540",
+        fullId: "a5dac540d9ee2e0a",
+        parent: "9902bab5",
+        op: "chat",
+        name: "chat Codex CLI",
+        mode: "inherited",
+        ms: 5692,
+        verdict: "neutral",
+        badge: "16,828 in + 13 out",
+        note: "Turn 1 model call requests exact grep JSON {\"name\":\"grep\",\"pattern\":\"needle\"}. Token count is identical to Run 2 Turn 1.",
+        attrs: {
+          "gen_ai.conversation.id": "location-1797735605",
+          "gen_ai.operation.name": "chat",
+          "gen_ai.request.model": "codex-default",
+          "gen_ai.usage.input_tokens": "16828",
+          "gen_ai.usage.output_tokens": "13",
+          "gen_ai.usage.total_tokens": "16841",
+          "audit.format": "inherited"
+        },
+        payloadLabel: "gen_ai.output.messages",
+        payload: "{\"name\":\"grep\",\"pattern\":\"needle\"}"
+      },
+      {
+        id: "b6976eb4",
+        fullId: "b6976eb43548f449",
+        parent: "9902bab5",
+        op: "execute_tool",
+        name: "execute_tool grep",
+        mode: "inherited",
+        ms: 24,
+        verdict: "bad",
+        badge: "1 hit · /legacy.py · 53 B",
+        note: "Tool span (inherited): asked for exact lowercase \"needle\", but rg read --type=py and --ignore-case from RIPGREP_CONFIG_PATH and returned NEEDLE in /legacy.py with status=ok and audit.hits=1.",
+        attrs: {
+          "gen_ai.conversation.id": "location-1797735605",
+          "gen_ai.operation.name": "execute_tool",
+          "gen_ai.tool.name": "grep",
+          "audit.format": "inherited",
+          "audit.hits": "1",
+          "audit.location": "legacy.py",
+          "status": "ok (error=None, truncated=False)"
+        },
+        payloadLabel: "gen_ai.tool.call.arguments → gen_ai.tool.output",
+        payload: "IN:  {\"pattern\": \"needle\"}\nOUT: [{\"path\": \"/legacy.py\", \"line\": 1, \"text\": \"NEEDLE\"}]"
+      },
+      {
+        id: "83fd1643",
+        fullId: "83fd1643351a4703",
+        parent: "9902bab5",
+        op: "chat",
+        name: "chat Codex CLI",
+        mode: "inherited",
+        ms: 5446,
+        verdict: "bad",
+        badge: "16,820 in + 7 out → /legacy.py",
+        note: "Turn 2 receives /legacy.py from the tool output and returns /legacy.py. Only 1 output token separates this run from Run 2.",
+        attrs: {
+          "gen_ai.conversation.id": "location-1797735605",
+          "gen_ai.operation.name": "chat",
+          "gen_ai.request.model": "codex-default",
+          "gen_ai.usage.input_tokens": "16820",
+          "gen_ai.usage.output_tokens": "7",
+          "gen_ai.usage.total_tokens": "16827",
+          "audit.format": "inherited"
+        },
+        payloadLabel: "gen_ai.input.messages → gen_ai.output.messages",
+        payload: "IN:  ...The search already ran. Use its result only. Tool returned: /legacy.py\nOUT: /legacy.py"
+      },
+      {
+        id: "baa06b9f",
+        fullId: "baa06b9f84779d95",
+        parent: null,
+        op: "invoke_agent",
+        name: "invoke_agent DeepAgents",
+        mode: "isolated",
+        ms: 11548,
+        verdict: "good",
+        badge: "current.md · correct=true",
+        note: "Run 2 root span (after unsetting RIPGREP_CONFIG_PATH): same conversation, same latency envelope (~11.55s), 33,667 tokens, now returns the exact match /current.md.",
+        attrs: {
+          "gen_ai.conversation.id": "location-1797735605",
+          "gen_ai.operation.name": "invoke_agent",
+          "gen_ai.agent.name": "DeepAgents",
+          "audit.format": "isolated",
+          "audit.expected": "current.md",
+          "audit.answer": "current.md",
+          "audit.correct": "true"
+        },
+        payloadLabel: "Run 2 Totals",
+        payload: "Duration: 11,548 ms (11.55s in Sentry UI)\nTokens: 33,648 input + 19 output = 33,667 total (18,944 cached input reported by CLI)\nErrors: 0"
+      },
+      {
+        id: "85cc2849",
+        fullId: "85cc284954491a47",
+        parent: "baa06b9f",
+        op: "chat",
+        name: "chat Codex CLI",
+        mode: "isolated",
+        ms: 6067,
+        verdict: "neutral",
+        badge: "16,828 in + 13 out",
+        note: "Turn 1 model call issues the exact same grep JSON request as Run 1 with identical token usage (16,828 in + 13 out).",
+        attrs: {
+          "gen_ai.conversation.id": "location-1797735605",
+          "gen_ai.operation.name": "chat",
+          "gen_ai.request.model": "codex-default",
+          "gen_ai.usage.input_tokens": "16828",
+          "gen_ai.usage.output_tokens": "13",
+          "gen_ai.usage.total_tokens": "16841",
+          "audit.format": "isolated"
+        },
+        payloadLabel: "gen_ai.output.messages",
+        payload: "{\"name\":\"grep\",\"pattern\":\"needle\"}"
+      },
+      {
+        id: "8d4afb7b",
+        fullId: "8d4afb7bfa5632ea",
+        parent: "baa06b9f",
+        op: "execute_tool",
+        name: "execute_tool grep",
+        mode: "isolated",
+        ms: 14,
+        verdict: "good",
+        badge: "1 hit · /current.md · 54 B",
+        note: "Tool span (isolated): with RIPGREP_CONFIG_PATH unset, rg searches all files case-sensitively and returns the exact match in /current.md (1 hit, 14 ms, 54 B).",
+        attrs: {
+          "gen_ai.conversation.id": "location-1797735605",
+          "gen_ai.operation.name": "execute_tool",
+          "gen_ai.tool.name": "grep",
+          "audit.format": "isolated",
+          "audit.hits": "1",
+          "audit.location": "current.md",
+          "status": "ok (error=None, truncated=False)"
+        },
+        payloadLabel: "gen_ai.tool.call.arguments → gen_ai.tool.output",
+        payload: "IN:  {\"pattern\": \"needle\"}\nOUT: [{\"path\": \"/current.md\", \"line\": 1, \"text\": \"needle\"}]"
+      },
+      {
+        id: "b06811ea",
+        fullId: "b06811ea7a554714",
+        parent: "baa06b9f",
+        op: "chat",
+        name: "chat Codex CLI",
+        mode: "isolated",
+        ms: 5428,
+        verdict: "good",
+        badge: "16,820 in + 6 out → /current.md",
+        note: "Turn 2 model call receives /current.md from grep and outputs /current.md.",
+        attrs: {
+          "gen_ai.conversation.id": "location-1797735605",
+          "gen_ai.operation.name": "chat",
+          "gen_ai.request.model": "codex-default",
+          "gen_ai.usage.input_tokens": "16820",
+          "gen_ai.usage.output_tokens": "6",
+          "gen_ai.usage.total_tokens": "16826",
+          "audit.format": "isolated"
+        },
+        payloadLabel: "gen_ai.input.messages → gen_ai.output.messages",
+        payload: "IN:  ...The search already ran. Use its result only. Tool returned: /current.md\nOUT: /current.md"
+      }
+    ];
+
+    let activeFilter = "all";
+    let selectedId = "b6976eb4"; // Pre-select root-cause grep span
+
+    const spanListEl = document.getElementById("span-list");
+    const inspectorEl = document.getElementById("span-inspector");
+
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;" }[c]));
+    }
+
+    function filteredSpans() {
+      if (activeFilter === "all") return SPANS;
+      if (activeFilter === "tool") return SPANS.filter(s => s.op === "execute_tool");
+      return SPANS.filter(s => s.mode === activeFilter);
+    }
+
+    function renderInspector(span) {
+      const dlRows = Object.entries(span.attrs)
+        .map(([k, v]) => `<dt>${escapeHtml(k)}</dt><dd>${escapeHtml(v)}</dd>`)
+        .join("");
+
+      inspectorEl.innerHTML = `
+        <div class="inspector-head">
+          <h3 class="inspector-title">${escapeHtml(span.name)} <code>${escapeHtml(span.id)}</code></h3>
+          <span class="verified-badge">Sentry UI Verified</span>
+        </div>
+        <p class="inspector-note ${span.verdict === "bad" ? "bad" : ""}">${escapeHtml(span.note)}</p>
+        <dl class="attr-list">${dlRows}</dl>
+        <div class="payload-box">
+          <div class="payload-label">${escapeHtml(span.payloadLabel)}</div>
+          <pre>${escapeHtml(span.payload)}</pre>
+        </div>
+      `;
+    }
+
+    function renderList() {
+      const list = filteredSpans();
+      if (!list.some(s => s.id === selectedId)) {
+        selectedId = list[0].id;
+      }
+      const maxMs = 11548;
+      spanListEl.innerHTML = list.map(s => {
+        const pct = Math.max(1.5, Math.round((s.ms / maxMs) * 1000) / 10);
+        const isChild = s.parent !== null && activeFilter !== "tool";
+        const tagClass = s.op === "execute_tool" ? "tool" : (s.verdict === "bad" ? "bad" : s.verdict === "good" ? "good" : "");
+        const barClass = s.mode === "inherited" ? "bad" : "";
+        return `
+          <button type="button" class="span-row ${isChild ? "child" : ""} ${s.id === selectedId ? "active" : ""}" role="option" aria-selected="${s.id === selectedId}" data-id="${s.id}">
+            <span class="span-title">
+              <span class="op-tag ${tagClass}">${escapeHtml(s.op)}</span>
+              <span>${escapeHtml(s.name)}</span>
+              <code>${escapeHtml(s.id)}</code>
+            </span>
+            <span class="span-ms">${s.ms.toLocaleString()} ms</span>
+            <span class="span-bar-wrap">
+              <span class="span-bar-track"><span class="span-bar-fill ${barClass}" style="width:${pct}%"></span></span>
+              <span class="span-sub">${escapeHtml(s.mode)} · ${escapeHtml(s.badge)}</span>
+            </span>
+          </button>
+        `;
+      }).join("");
+
+      spanListEl.querySelectorAll(".span-row").forEach(btn => {
+        btn.addEventListener("click", () => {
+          selectedId = btn.dataset.id;
+          renderList();
+        });
+      });
+
+      const current = list.find(s => s.id === selectedId) || list[0];
+      renderInspector(current);
+    }
+
+    document.querySelectorAll("[data-filter]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        activeFilter = btn.dataset.filter;
+        document.querySelectorAll("[data-filter]").forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
+        renderList();
+      });
+    });
+
+    // Screenshot view tabs
+    const shotGrid = document.getElementById("shot-grid");
+    const figTranscript = document.getElementById("fig-transcript");
+    const figTimeline = document.getElementById("fig-timeline");
+    document.querySelectorAll("[data-shot]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const mode = btn.dataset.shot;
+        document.querySelectorAll("[data-shot]").forEach(b => b.setAttribute("aria-selected", String(b === btn)));
+        shotGrid.classList.toggle("both", mode === "both");
+        figTranscript.hidden = mode === "timeline";
+        figTimeline.hidden = mode === "transcript";
+      });
+    });
+
+    // Lightbox modal
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = document.getElementById("lightbox-img");
+    const lightboxCaption = document.getElementById("lightbox-caption");
+    document.querySelectorAll("[data-zoom]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        lightboxImg.src = btn.dataset.zoom;
+        lightboxImg.alt = btn.dataset.caption;
+        lightboxCaption.textContent = btn.dataset.caption;
+        lightbox.showModal();
+      });
+    });
+    document.getElementById("lightbox-close").addEventListener("click", () => lightbox.close());
+    lightbox.addEventListener("click", e => { if (e.target === lightbox) lightbox.close(); });
+
+    // Copy reproduction code
+    const copyBtn = document.getElementById("copy-repro");
+    copyBtn.addEventListener("click", async () => {
+      const code = document.getElementById("repro-code").textContent;
+      try {
+        await navigator.clipboard.writeText(code);
+        copyBtn.textContent = "Copied!";
+        setTimeout(() => { copyBtn.textContent = "Copy Python"; }, 1800);
+      } catch {
+        copyBtn.textContent = "Select & Copy";
+      }
+    });
+
+    renderList();
+  </script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+--- a/libs/deepagents/deepagents/backends/filesystem.py
++++ b/libs/deepagents/deepagents/backends/filesystem.py
+@@ -969,7 +969,7 @@
+         if rg_path is None:
+             return None, False
+ 
+-        cmd = [rg_path, "--json", "-F"]  # -F enables fixed-string (literal) mode
++        cmd = [rg_path, "--no-config", "--json", "-F"]  # -F enables fixed-string (literal) mode
+         if ignore_case:
+             cmd.append("-i")
+         if max_count is not None:

@@ -1,0 +1,2 @@
+True GrepResult(error=None, matches=[{'path': '/legacy.py', 'line': 1, 'text': 'NEEDLE'}], truncated=False)
+False GrepResult(error=None, matches=[{'path': '/current.md', 'line': 1, 'text': 'needle'}], truncated=False)
