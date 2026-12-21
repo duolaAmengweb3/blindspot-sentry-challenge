@@ -1,0 +1,56 @@
+{
+  "conversation_id": "policy-audit-1797841607",
+  "trace_id": "f5ede9aff7014a32a857cdc918164027",
+  "release": "blindspot@4-autonomous",
+  "ui_summary": {
+    "llm_calls": 7,
+    "tokens_rounded": "126K",
+    "traces": 1,
+    "errors": 0,
+    "tools": ["grep", "ls", "read_file"]
+  },
+  "spans": {
+    "b4c9e737": {
+      "operation": "invoke_agent",
+      "name": "DeepAgents",
+      "duration_ui": "1.08m",
+      "audit.format": "unpatched_deepagents",
+      "audit.patch": "none",
+      "status": "ok"
+    },
+    "a65afcd8": {
+      "operation": "execute_tool",
+      "tool": "grep",
+      "duration_ui": "22.11ms",
+      "result_size_ui": "112 B",
+      "output_items": 1,
+      "files": ["/src/auth/legacy_compat.py"],
+      "audit.format": "unpatched_deepagents"
+    },
+    "9ec40fe3": {
+      "operation": "execute_tool",
+      "tool": "read_file",
+      "duration_ui": "0.67ms",
+      "result_size_ui": "163 B",
+      "file_path": "/config/signing-policy.yaml",
+      "audit.format": "unpatched_deepagents"
+    },
+    "95a7d720": {
+      "operation": "invoke_agent",
+      "name": "DeepAgents",
+      "duration_ui": "26.52s",
+      "audit.format": "patched_no_config",
+      "audit.patch": "no-config",
+      "status": "ok"
+    },
+    "811a302c": {
+      "operation": "execute_tool",
+      "tool": "grep",
+      "duration_ui": "20.58ms",
+      "result_size_ui": "210 B",
+      "output_items": 2,
+      "files": ["/src/auth/legacy_compat.py", "/config/signing-policy.yaml"],
+      "audit.format": "patched_no_config"
+    }
+  }
+}

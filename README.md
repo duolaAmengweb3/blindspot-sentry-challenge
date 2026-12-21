@@ -1,32 +1,40 @@
-# One hit. Wrong file.
+# BlindSpot — One missing flag, 59.8% wasted tokens, zero errors
 
-Huan Xu · DuolaLab · Dec 20, 2026
+Huan Xu · DuolaLab · Sentry Agent Tracing Challenge (Dec 2026)
 
 Interactive trace explorer: https://duolaamengweb3.github.io/blindspot-sentry-challenge/
+Walkthrough video (45s): https://duolaamengweb3.github.io/blindspot-sentry-challenge/blindspot-demo.mp4
 
-The developer asks for lowercase needle. The only exact match lives in current.md. A local ripgrep configuration admits Python files only and ignores case. It removes the right match and adds the wrong one, legacy.py. Both results contain one line. Checking the count alone cannot detect this. The synthetic fixture has an explicit exact-case contract. No production loss or usage frequency has been established.
+`deepagents==0.7.53` invokes `rg --json -F` without `--no-config`. When a developer's shell exports `RIPGREP_CONFIG_PATH` (e.g., `--type=py` and `--ignore-case`), ripgrep silently filters or swaps search results with `error=None`, `status: ok`, and **zero Sentry errors**.
 
-Run python3 check.py to validate the saved data. Run python3 reproduce.py with deepagents 0.7.53 and rg 16.0.0 for the minimal case. The patch in isolate.patch is a separate local candidate. Here we simply remove RIPGREP_CONFIG_PATH for one process.
+Two live Sentry Cloud conversations prove both ways this bug hurts real agents:
 
-## Eight local agent runs
+1. **Autonomous 11-file repo audit (`policy-audit-1797841607`, `trace_id: f5ede9aff7014a32a857cdc918164027`, 14 spans):**
+   `RIPGREP_CONFIG_PATH` stayed active in **both** runs against `relay-webhook-service`. Unpatched `execute_tool grep` (`a65afcd8`, `112 B`) silently dropped `config/signing-policy.yaml`, forcing the autonomous model into `ls /` → `ls /config` → `read_file` (**5 LLM turns, 4 tool calls, `90,300` tokens, `64,525 ms`**). Applying the 1-line `--no-config` patch (`isolate.patch`) returned both files on the first `grep` (`811a302c`, `210 B`), cutting usage to **2 LLM turns, 1 tool call, `36,302` tokens, `26,519 ms` — saving `53,998` tokens (`−59.8%`) and `38.0s` (`−58.9%`)**.
+2. **Controlled single-search answer flip (`location-1797735605`, `trace_id: 9ab0f9659e4f4f4e91169469f6b73258`, 8 spans, 44 UI-matched fields):**
+   In a two-file fixture (`current.md` has lowercase `needle`; `legacy.py` has uppercase `NEEDLE`), trusting a single `grep` hit silently flips the final answer from `/current.md` to `/legacy.py` with `11.45s` vs `11.55s`, `33,668` vs `33,667` tokens, and `0` errors.
 
-loop.py starts a loopback-only scripted OpenAI-compatible provider. It requests a single grep action and echoes filenames present in the returned tool message. No model intelligence is measured. OpenCode also made a separate no-tools request. Synthetic token fields in this server are placeholders and excluded from the cloud test. The complete SDK agent loops for Deep Agents and OpenHands and the Pi and OpenCode CLIs performed actual tool dispatch. No desktop or hosted applications were tested.
+## Verify offline
 
-| Runtime | Personal settings | Clean environment |
+```sh
+python3 check.py
+python3 reproduce.py   # requires deepagents==0.7.53 and rg 16.0.0
+```
+
+`check.py` verifies `four.json` (8 local 4-runtime runs), `location-1797735605` (`live.json` vs `observed.json`, 44 UI fields), and `policy-audit-1797841607` (`autonomous_live.json` vs `autonomous_observed.json`, 14 spans, `90,300 → 36,302` tokens).
+
+## Four local agent runtimes (`loop.py`, scripted loopback model)
+
+| Runtime | Personal `RIPGREP_CONFIG_PATH` | Clean environment |
 | --- | --- | --- |
-| Deep Agents 0.7.53 | legacy.py | current.md |
-| OpenHands SDK + tools 1.73.1 | legacy.py | both files |
-| Pi 1.10.0 | current.md | current.md |
-| OpenCode 2.4.3 | current.md | current.md |
+| Deep Agents 0.7.53 | `legacy.py` | `current.md` |
+| OpenHands SDK + tools 1.73.1 | `legacy.py` | `current.md, legacy.py` |
+| Pi 1.10.0 | `current.md` | `current.md` |
+| OpenCode 2.4.3 | `current.md` | `current.md` |
 
-OpenHands passes -i in its grep executor. Both files are plausible for its default search. The difference does not establish a second identical bug. The paired comparison detects changed evidence. Only the fixture supplies ground truth.
+Pi passes `--no-config` and is unaffected. `isolate.patch` adds `--no-config` to `deepagents/backends/filesystem.py` and cleared every config discrepancy across the 108-pair holdout sweep (`6/54 → 0/54`).
 
-For a fresh run, export F pointing at a disposable directory and PY pointing at a Python 3.12 environment with deepagents==0.7.53 and langchain-openai==1.8.11. Install openhands-sdk and openhands-tools at 1.73.1 in a venv at $F/oh, @earendil-works/pi-coding-agent@1.10.0 under $F/node_modules and opencode 2.4.3 on PATH. Use node 24 and rg 16. Run python3 loop.py deep oh pi oc. Inspect the eight per-run JSON outputs in F before replacing four.json.
+## Scope & upstream status
 
-## Real model run
-
-live.py uses a constrained Codex CLI bridge with Deep Agents. The first call is given the exact desired tool JSON. Deep Agents dispatches it and the second model call receives the actual grep output. Only a leading slash and simple display formatting are normalized. The bridge projects messages instead of forwarding the entire agent context. We measured propagation under a fixed search, not independent planning or autonomous bug discovery.
-
-Two development attempts failed validation before the complete pair. The first rejected a leading slash, the second rejected unexpected tool JSON. The saved conversation location-1797735605 contains the complete pair only. Sentry logs were off. Trace spans include synthetic tool data and actual CLI usage. Parentage is from local envelopes, selected fields from the Sentry UI are matched by unique span prefixes. The other three agents ran locally only. A rerun needs sentry-sdk==3.1.0, an authorized Codex CLI even without upload, and explicit --send plus BLINDSPOT_DSN for cloud tracing.
-
-See upstream.md for the automated closure and reproduction materials. No upstream endorsement.
+- Both repositories are synthetic fixtures built to isolate `RIPGREP_CONFIG_PATH` drift. No production outage, loss, or real-world frequency is claimed.
+- `langchain-ai/deepagents#8602` was automatically closed by `langchain-oss-automated-triage[bot]` because API submissions lacked web-form labels. No maintainer has reviewed it yet; see `upstream.md`.

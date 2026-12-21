@@ -1,0 +1,533 @@
+{
+  "run": "policy-audit-1797841607",
+  "cloud": true,
+  "question": "What signing algorithm is active for webhook_signing_v2 in this repository (where any production config override file takes precedence over Python fallback defaults), and which file defines that active value? Use grep first to find all references across the repository, read matching files if needed, and reply concisely as <algorithm> (<filepath>).",
+  "ripgreprc": "--type=py\n--ignore-case\n",
+  "repo_files": [
+    "README.md",
+    "config/signing-policy.yaml",
+    "docs/architecture.md",
+    "docs/oncall-runbook.md",
+    "docs/release-policy.md",
+    "pyproject.toml",
+    "src/auth/legacy_compat.py",
+    "src/auth/middleware.py",
+    "src/config.py",
+    "src/router.py",
+    "tests/test_auth.py"
+  ],
+  "results": [
+    {
+      "mode": "unpatched_deepagents",
+      "patch_active": false,
+      "ripgrep_config_active": true,
+      "answer": "ed25519_strict (/config/signing-policy.yaml)",
+      "correct": true,
+      "tool_events": [
+        {
+          "tool": "grep",
+          "args": {
+            "pattern": "webhook_signing_v2",
+            "path": null,
+            "glob": null,
+            "ignore_case": true
+          },
+          "hits": 1,
+          "files": [
+            "src/auth/legacy_compat.py"
+          ],
+          "error": null
+        },
+        {
+          "tool": "ls",
+          "args": {
+            "path": "/"
+          }
+        },
+        {
+          "tool": "ls",
+          "args": {
+            "path": "/config"
+          }
+        },
+        {
+          "tool": "read_file",
+          "args": {
+            "file_path": "/config/signing-policy.yaml",
+            "offset": 0,
+            "limit": 1000
+          }
+        }
+      ],
+      "turns": [
+        {
+          "parsed": {
+            "type": "tool_call",
+            "name": "grep",
+            "args": {
+              "pattern": "webhook_signing_v2",
+              "output_mode": "content",
+              "ignore_case": true
+            }
+          },
+          "reply": "{\"type\":\"tool_call\",\"name\":\"grep\",\"args\":{\"pattern\":\"webhook_signing_v2\",\"output_mode\":\"content\",\"ignore_case\":true}}",
+          "usage": {
+            "input_tokens": 18051,
+            "cached_input_tokens": 9472,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 35,
+            "reasoning_output_tokens": 0
+          },
+          "ms": 12216,
+          "sha256": "3638a155bb935077a7bee5cee491742bf98c4d2581a6e775be55a92fc90d1174"
+        },
+        {
+          "parsed": {
+            "type": "tool_call",
+            "name": "ls",
+            "args": {
+              "path": "/"
+            }
+          },
+          "reply": "{\"type\":\"tool_call\",\"name\":\"ls\",\"args\":{\"path\":\"/\"}}",
+          "usage": {
+            "input_tokens": 17623,
+            "cached_input_tokens": 9472,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 20,
+            "reasoning_output_tokens": 0
+          },
+          "ms": 12102,
+          "sha256": "9fe5d0619b8d2adb80c77c451110526f300846e8bbe41e1f4b9978be7b33cb71"
+        },
+        {
+          "parsed": {
+            "type": "tool_call",
+            "name": "ls",
+            "args": {
+              "path": "/config"
+            }
+          },
+          "reply": "{\"type\":\"tool_call\",\"name\":\"ls\",\"args\":{\"path\":\"/config\"}}",
+          "usage": {
+            "input_tokens": 18260,
+            "cached_input_tokens": 9472,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 21,
+            "reasoning_output_tokens": 0
+          },
+          "ms": 14977,
+          "sha256": "204616c7afeaa1081532426ccc3406d70400e3bc847d944b43bdbfe60f32dcef"
+        },
+        {
+          "parsed": {
+            "type": "tool_call",
+            "name": "read_file",
+            "args": {
+              "file_path": "/config/signing-policy.yaml"
+            }
+          },
+          "reply": "{\"type\":\"tool_call\",\"name\":\"read_file\",\"args\":{\"file_path\":\"/config/signing-policy.yaml\"}}",
+          "usage": {
+            "input_tokens": 17788,
+            "cached_input_tokens": 9472,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 27,
+            "reasoning_output_tokens": 0
+          },
+          "ms": 12019,
+          "sha256": "cafc469d1c4c896c6ed058bce347cb8a1475007b03d22c86b5aad75ede422921"
+        },
+        {
+          "parsed": {
+            "type": "final",
+            "answer": "ed25519_strict (/config/signing-policy.yaml)"
+          },
+          "reply": "{\"type\":\"final\",\"answer\":\"ed25519_strict (/config/signing-policy.yaml)\"}",
+          "usage": {
+            "input_tokens": 18451,
+            "cached_input_tokens": 14592,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 24,
+            "reasoning_output_tokens": 0
+          },
+          "ms": 12796,
+          "sha256": "29673b1a7428e56116fc78ca310c55205e0091718fb48e353ebdc14ecf49a719"
+        }
+      ]
+    },
+    {
+      "mode": "patched_no_config",
+      "patch_active": true,
+      "ripgrep_config_active": true,
+      "answer": "ed25519_strict (/config/signing-policy.yaml)",
+      "correct": true,
+      "tool_events": [
+        {
+          "tool": "grep",
+          "args": {
+            "pattern": "webhook_signing_v2",
+            "path": null,
+            "glob": null,
+            "ignore_case": true
+          },
+          "hits": 2,
+          "files": [
+            "config/signing-policy.yaml",
+            "src/auth/legacy_compat.py"
+          ],
+          "error": null
+        }
+      ],
+      "turns": [
+        {
+          "parsed": {
+            "type": "tool_call",
+            "name": "grep",
+            "args": {
+              "pattern": "webhook_signing_v2",
+              "output_mode": "content",
+              "ignore_case": true
+            }
+          },
+          "reply": "{\"type\":\"tool_call\",\"name\":\"grep\",\"args\":{\"pattern\":\"webhook_signing_v2\",\"output_mode\":\"content\",\"ignore_case\":true}}",
+          "usage": {
+            "input_tokens": 18053,
+            "cached_input_tokens": 9472,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 35,
+            "reasoning_output_tokens": 0
+          },
+          "ms": 12112,
+          "sha256": "3638a155bb935077a7bee5cee491742bf98c4d2581a6e775be55a92fc90d1174"
+        },
+        {
+          "parsed": {
+            "type": "final",
+            "answer": "ed25519_strict (/config/signing-policy.yaml)"
+          },
+          "reply": "{\"type\":\"final\",\"answer\":\"ed25519_strict (/config/signing-policy.yaml)\"}",
+          "usage": {
+            "input_tokens": 18190,
+            "cached_input_tokens": 9472,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 24,
+            "reasoning_output_tokens": 0
+          },
+          "ms": 14346,
+          "sha256": "98a54f98afe9d17ea1751521f18b64cb423d81f124772d378fc3a508a1be3571"
+        }
+      ]
+    }
+  ],
+  "spans": [
+    {
+      "trace_id": "f5ede9aff7014a32a857cdc918164027",
+      "span_id": "95c8116d7d8fbeea",
+      "parent_span_id": "b4c9e737877d0b97",
+      "name": "chat Codex CLI",
+      "status": "ok",
+      "elapsed_ms": 12217,
+      "fields": {
+        "sentry.op": "gen_ai.chat",
+        "gen_ai.operation.name": "chat",
+        "gen_ai.conversation.id": "policy-audit-1797841607",
+        "audit.format": "unpatched_deepagents",
+        "audit.patch": "none",
+        "audit.ripgrep_config_active": true,
+        "audit.repo_files": 11,
+        "gen_ai.request.model": "codex-default",
+        "gen_ai.provider.name": "openai",
+        "gen_ai.usage.input_tokens": 18051,
+        "gen_ai.usage.output_tokens": 35,
+        "gen_ai.input.messages": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"You are an autonomous coding agent operating ONLY via the JSON protocol below.\\nDo NOT run any external shell commands yourself. Choose the next step from the\\navailable repository tools or produce a final answer once you have evidence.\\n\\nAvailable tools (JSON schema):\\n[\\n  {\\n    \\\"name\\\": \\\"ls\\\",\\n    \\\"description\\\": \\\"Lists all files in a directory.\\\",\\n    \\\"args\\\": {\\n      \\\"path\\\": {\\n        \\\"description\\\": \\\"Absolute path to the directory to list. Must be absolute, not relative.\\\",\\n        \\\"title\\\": \\\"Path\\\",\\n        \\\"type\\\": \\\"string\\\"\\n      }\\n    }\\n  },\\n  {\\n    \\\"name\\\": \\\"read_file\\\",\\n    \\\"description\\\": \\\"Reads a file from the filesystem. Assume any path the user provides is valid; reading a missing file returns an error.\\\",\\n    \\\"args\\\": {\\n      \\\"file_path\\\": {\\n        \\\"description\\\": \\\"Absolute path to the file to read. Must be absolute, not relative.\\\",\\n        \\\"title\\\": \\\"File Path\\\",\\n        \\\"type\\\": \\\"string\\\"\\n      },\\n      \\\"offset\\\": {\\n        \\\"default\\\": 0,\\n        \\\"description\\\": \\\"Line number to start reading from (0-indexed). Use for pagination of large files.\\\",\\n        \\\"title\\\": \\\"Offset\\\",\\n        \\\"type\\\": \\\"integer\\\"\\n      },\\n      \\\"limit\\\": {\\n        \\\"default\\\": 1000,\\n        \\\"description\\\": \\\"Maximum number of lines to read. Use for pagination of large files.\\\",\\n        \\\"title\\\": \\\"Limit\\\",\\n        \\\"type\\\": \\\"integer\\\"\\n      }\\n    }\\n  },\\n  {\\n    \\\"name\\\": \\\"glob\\\",\\n    \\\"description\\\": \\\"Find files matching a glob pattern, returning absolute paths.\\\",\\n    \\\"args\\\": {\\n      \\\"pattern\\\": {\\n        \\\"description\\\": \\\"Glob pattern to match files (e.g., '*.py', '**/*.py', '/subdir/**/*.md'). A pattern without '/' matches the file name at any depth; a pattern containing '/' matches the search-root-relative path; a leading '/' anchors to the search root ('/*.py' matches only top-level files). Leading-dot names are excluded unless the pattern segment starts with '.', so prefer the bare form '*.py' over '**/*.py' -- '**' will not descend into dot-directories like '.github'.\\\",\\n        \\\"title\\\": \\\"Pattern\\\",\\n        \\\"type\\\": \\\"string\\\"\\n      },\\n      \\\"path\\\": {\\n        \\\"anyOf\\\": [\\n          {\\n            \\\"type\\\": \\\"string\\\"\\n          },\\n          {\\n            \\\"type\\\": \\\"null\\\"\\n          }\\n        ],\\n        \\\"default\\\": null,\\n        \\\"description\\\": \\\"Base directory to search from. Defaults to the backend's default root.\\\",\\n        \\\"title\\\": \\\"Path\\\"\\n      }\\n    }\\n  },\\n  {\\n    \\\"name\\\": \\\"grep\\\",\\n    \\\"description\\\": \\\"Search for a LITERAL text pattern across files (NOT regex).\\\",\\n    \\\"args\\\": {\\n      \\\"pattern\\\": {\\n        \\\"description\\\": \\\"Text pattern to search for (literal string, not regex).\\\",\\n        \\\"title\\\": \\\"Pattern\\\",\\n        \\\"type\\\": \\\"string\\\"\\n      },\\n      \\\"path\\\": {\\n        \\\"anyOf\\\": [\\n          {\\n            \\\"type\\\": \\\"string\\\"\\n          },\\n          {\\n            \\\"type\\\": \\\"null\\\"\\n          }\\n        ],\\n        \\\"default\\\": null,\\n        \\\"description\\\": \\\"Directory to search in. Defaults to current working directory.\\\",\\n        \\\"title\\\": \\\"Path\\\"\\n      },\\n      \\\"glob\\\": {\\n        \\\"anyOf\\\": [\\n          {\\n            \\\"type\\\": \\\"string\\\"\\n          },\\n          {\\n            \\\"type\\\": \\\"null\\\"\\n          }\\n        ],\\n        \\\"default\\\": null,\\n        \\\"description\\\": \\\"Glob pattern (NOT regex) limiting which files are searched (e.g. '*.py', '*.ts'). A pattern without '/' matches the file name at any depth; a pattern containing '/' matches the search-root-relative path (e.g. 'src/**/*.py'). This is an in-tool file filter, not a call to the separate glob tool. Brace expansion (e.g. '*.{ts,tsx}') is not supported on all backends; run a separate search per extension for reliable results.\\\",\\n        \\\"title\\\": \\\"Glob\\\"\\n      },\\n      \\\"output_mode\\\": {\\n        \\\"default\\\": \\\"files_with_matches\\\",\\n        \\\"description\\\": \\\"Shape of the returned text. 'files_with_matches' (default): newline-separated matching file paths. 'content': matching lines grouped by file under a '<path>:' header, each line indented and formatted '<line_number>: <line text>' (only the matched line, no surrounding context). 'count': one '<path>: <match_count>' line per file.\\\",\\n        \\\"enum\\\": [\\n          \\\"files_with_matches\\\",\\n          \\\"content\\\",\\n          \\\"count\\\"\\n        ],\\n        \\\"title\\\": \\\"Output Mode\\\",\\n        \\\"type\\\": \\\"string\\\"\\n      },\\n      \\\"max_count\\\": {\\n        \\\"anyOf\\\": [\\n          {\\n            \\\"exclusiveMinimum\\\": 0,\\n            \\\"type\\\": \\\"integer\\\"\\n          },\\n          {\\n            \\\"type\\\": \\\"null\\\"\\n          }\\n        ],\\n        \\\"default\\\": null,\\n        \\\"description\\\": \\\"Optional cap on the total number of matches returned across all files. Leave unset to use the configured default. When the cap is hit, results are truncated and a note says so; narrow the pattern or path to see the rest.\\\",\\n        \\\"title\\\": \\\"Max Count\\\"\\n      },\\n      \\\"ignore_case\\\": {\\n        \\\"default\\\": false,\\n        \\\"description\\\": \\\"Match the pattern case-insensitively. Use it when you don't know how the text is capitalized, such as terms in prose or documents you haven't read.\\\",\\n        \\\"title\\\": \\\"Ignore Case\\\",\\n        \\\"type\\\": \\\"boolean\\\"\\n      }\\n    }\\n  }\\n]\\n\\nConversation so far:\\n[\\n  {\\n    \\\"role\\\": \\\"human\\\",\\n    \\\"content\\\": \\\"What signing algorithm is active for webhook_signing_v2 in this repository (where any production config override file takes precedence over Python fallback defaults), and which file defines that active value? Use grep first to find all references across the repository, read matching files if needed, and reply concisely as <algorithm> (<filepath>).\\\"\\n  }\\n]\\n\\nRespond with EXACTLY ONE JSON object and no markdown:\\n- To call a tool: {\\\"type\\\":\\\"tool_call\\\",\\\"name\\\":\\\"<tool_name>\\\",\\\"args\\\":{...}}\\n- To finish: {\\\"type\\\":\\\"final\\\",\\\"answer\\\":\\\"<algorithm> (<filepath>)\\\"}\\n\"}]}]",
+        "gen_ai.output.messages": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"{\\\"type\\\":\\\"tool_call\\\",\\\"name\\\":\\\"grep\\\",\\\"args\\\":{\\\"pattern\\\":\\\"webhook_signing_v2\\\",\\\"output_mode\\\":\\\"content\\\",\\\"ignore_case\\\":true}}\"}]}]"
+      }
+    },
+    {
+      "trace_id": "f5ede9aff7014a32a857cdc918164027",
+      "span_id": "a65afcd873c0871c",
+      "parent_span_id": "b4c9e737877d0b97",
+      "name": "execute_tool grep",
+      "status": "ok",
+      "elapsed_ms": 22,
+      "fields": {
+        "sentry.op": "gen_ai.execute_tool",
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.conversation.id": "policy-audit-1797841607",
+        "audit.format": "unpatched_deepagents",
+        "audit.patch": "none",
+        "audit.ripgrep_config_active": true,
+        "audit.repo_files": 11,
+        "gen_ai.tool.name": "grep",
+        "audit.hits": 1,
+        "audit.location": "src/auth/legacy_compat.py",
+        "gen_ai.tool.call.arguments": "{\"pattern\": \"webhook_signing_v2\", \"path\": null, \"glob\": null, \"ignore_case\": true}",
+        "gen_ai.tool.output": "[{\"path\": \"/src/auth/legacy_compat.py\", \"line\": 5, \"text\": \"    \\\"webhook_signing_v2\\\": \\\"hmac_sha1_legacy\\\",\"}]"
+      }
+    },
+    {
+      "trace_id": "f5ede9aff7014a32a857cdc918164027",
+      "span_id": "9ba81e0c6abcd534",
+      "parent_span_id": "b4c9e737877d0b97",
+      "name": "chat Codex CLI",
+      "status": "ok",
+      "elapsed_ms": 12103,
+      "fields": {
+        "sentry.op": "gen_ai.chat",
+        "gen_ai.operation.name": "chat",
+        "gen_ai.conversation.id": "policy-audit-1797841607",
+        "audit.format": "unpatched_deepagents",
+        "audit.patch": "none",
+        "audit.ripgrep_config_active": true,
+        "audit.repo_files": 11,
+        "gen_ai.request.model": "codex-default",
+        "gen_ai.provider.name": "openai",
+        "gen_ai.usage.input_tokens": 17623,
+        "gen_ai.usage.output_tokens": 20,
+        "gen_ai.input.messages": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"You are an autonomous coding agent operating ONLY via the JSON protocol below.\\nDo NOT run any external shell commands yourself. Choose the next step from the\\navailable repository tools or produce a final answer once you have evidence.\\n\\nAvailable tools (JSON schema):\\n[\\n  {\\n    \\\"name\\\": \\\"ls\\\",\\n    \\\"description\\\": \\\"Lists all files in a directory.\\\",\\n    \\\"args\\\": {\\n      \\\"path\\\": {\\n        \\\"description\\\": \\\"Absolute path to the directory to list. Must be absolute, not relative.\\\",\\n        \\\"title\\\": \\\"Path\\\",\\n        \\\"type\\\": \\\"string\\\"\\n      }\\n    }\\n  },\\n  {\\n    \\\"name\\\": \\\"read_file\\\",\\n    \\\"description\\\": \\\"Reads a file from the filesystem. Assume any path the user provides is valid; reading a missing file returns an error.\\\",\\n    \\\"args\\\": {\\n      \\\"file_path\\\": {\\n        \\\"description\\\": \\\"Absolute path to the file to read. Must be absolute, not relative.\\\",\\n        \\\"title\\\": \\\"File Path\\\",\\n        \\\"type\\\": \\\"string\\\"\\n      },\\n      \\\"offset\\\": {\\n        \\\"default\\\": 0,\\n        \\\"description\\\": \\\"Line number to start reading from (0-indexed). Use for pagination of large files.\\\",\\n        \\\"title\\\": \\\"Offset\\\",\\n        \\\"type\\\": \\\"integer\\\"\\n      },\\n      \\\"limit\\\": {\\n        \\\"default\\\": 1000,\\n        \\\"description\\\": \\\"Maximum number of lines to read. Use for pagination of large files.\\\",\\n        \\\"title\\\": \\\"Limit\\\",\\n        \\\"type\\\": \\\"integer\\\"\\n      }\\n    }\\n  },\\n  {\\n    \\\"name\\\": \\\"glob\\\",\\n    \\\"description\\\": \\\"Find files matching a glob pattern, returning absolute paths.\\\",\\n    \\\"args\\\": {\\n      \\\"pattern\\\": {\\n        \\\"description\\\": \\\"Glob pattern to match files (e.g., '*.py', '**/*.py', '/subdir/**/*.md'). A pattern without '/' matches the file name at any depth; a pattern containing '/' matches the search-root-relative path; a leading '/' anchors to the search root ('/*.py' matches only top-level files). Leading-dot names are excluded unless the pattern segment starts with '.', so prefer the bare form '*.py' over '**/*.py' -- '**' will not descend into dot-directories like '.github'.\\\",\\n        \\\"title\\\": \\\"Pattern\\\",\\n        \\\"type\\\": \\\"string\\\"\\n      },\\n      \\\"path\\\": {\\n        \\\"anyOf\\\": [\\n          {\\n            \\\"type\\\": \\\"string\\\"\\n          },\\n          {\\n            \\\"type\\\": \\\"null\\\"\\n          }\\n        ],\\n        \\\"default\\\": null,\\n        \\\"description\\\": \\\"Base directory to search from. Defaults to the backend's default root.\\\",\\n        \\\"title\\\": \\\"Path\\\"\\n      }\\n    }\\n  },\\n  {\\n    \\\"name\\\": \\\"grep\\\",\\n    \\\"description\\\": \\\"Search for a LITERAL text pattern across files (NOT regex).\\\",\\n    \\\"args\\\": {\\n      \\\"pattern\\\": {\\n        \\\"description\\\": \\\"Text pattern to search for (literal string, not regex).\\\",\\n        \\\"title\\\": \\\"Pattern\\\",\\n        \\\"type\\\": \\\"string\\\"\\n      },\\n      \\\"path\\\": {\\n        \\\"anyOf\\\": [\\n          {\\n            \\\"type\\\": \\\"string\\\"\\n          },\\n          {\\n            \\\"type\\\": \\\"null\\\"\\n          }\\n        ],\\n        \\\"default\\\": null,\\n        \\\"description\\\": \\\"Directory to search in. Defaults to current working directory.\\\",\\n        \\\"title\\\": \\\"Path\\\"\\n      },\\n      \\\"glob\\\": {\\n        \\\"anyOf\\\": [\\n          {\\n            \\\"type\\\": \\\"string\\\"\\n          },\\n          {\\n            \\\"type\\\": \\\"null\\\"\\n          }\\n        ],\\n        \\\"default\\\": null,\\n        \\\"description\\\": \\\"Glob pattern (NOT regex) limiting which files are searched (e.g. '*.py', '*.ts'). A pattern without '/' matches the file name at any depth; a pattern containing '/' matches the search-root-relative path (e.g. 'src/**/*.py'). This is an in-tool file filter, not a call to the separate glob tool. Brace expansion (e.g. '*.{ts,tsx}') is not supported on all backends; run a separate search per extension for reliable results.\\\",\\n        \\\"title\\\": \\\"Glob\\\"\\n      },\\n      \\\"output_mode\\\": {\\n        \\\"default\\\": \\\"files_with_matches\\\",\\n        \\\"description\\\": \\\"Shape of the returned text. 'files_with_matches' (default): newline-separated matching file paths. 'content': matching lines grouped by file under a '<path>:' header, each line indented and formatted '<line_number>: <line text>' (only the matched line, no surrounding context). 'count': one '<path>: <match_count>' line per file.\\\",\\n        \\\"enum\\\": [\\n          \\\"files_with_matches\\\",\\n          \\\"content\\\",\\n          \\\"count\\\"\\n        ],\\n        \\\"title\\\": \\\"Output Mode\\\",\\n        \\\"type\\\": \\\"string\\\"\\n      },\\n      \\\"max_count\\\": {\\n        \\\"anyOf\\\": [\\n          {\\n            \\\"exclusiveMinimum\\\": 0,\\n            \\\"type\\\": \\\"integer\\\"\\n          },\\n          {\\n            \\\"type\\\": \\\"null\\\"\\n          }\\n        ],\\n        \\\"default\\\": null,\\n        \\\"description\\\": \\\"Optional cap on the total number of matches returned across all files. Leave unset to use the configured default. When the cap is hit, results are truncated and a note says so; narrow the pattern or path to see the rest.\\\",\\n        \\\"title\\\": \\\"Max Count\\\"\\n      },\\n      \\\"ignore_case\\\": {\\n        \\\"default\\\": false,\\n        \\\"description\\\": \\\"Match the pattern case-insensitively. Use it when you don't know how the text is capitalized, such as terms in prose or documents you haven't read.\\\",\\n        \\\"title\\\": \\\"Ignore Case\\\",\\n        \\\"type\\\": \\\"boolean\\\"\\n      }\\n    }\\n  }\\n]\\n\\nConversation so far:\\n[\\n  {\\n    \\\"role\\\": \\\"human\\\",\\n    \\\"content\\\": \\\"What signing algorithm is active for webhook_signing_v2 in this repository (where any production config override file takes precedence over Python fallback defaults), and which file defines that active value? Use grep first to find all references across the repository, read matching files if needed, and reply concisely as <algorithm> (<filepath>).\\\"\\n  },\\n  {\\n    \\\"role\\\": \\\"ai\\\",\\n    \\\"tool_calls\\\": [\\n      {\\n        \\\"name\\\": \\\"grep\\\",\\n        \\\"args\\\": {\\n          \\\"pattern\\\": \\\"webhook_signing_v2\\\",\\n          \\\"output_mode\\\": \\\"content\\\",\\n          \\\"ignore_case\\\": true\\n        }\\n      }\\n    ]\\n  },\\n  {\\n    \\\"role\\\": \\\"tool\\\",\\n    \\\"content\\\": \\\"/src/auth/legacy_compat.py:\\\\n  5:     \\\\\\\"webhook_signing_v2\\\\\\\": \\\\\\\"hmac_sha1_legacy\\\\\\\",\\\",\\n    \\\"name\\\": \\\"grep\\\"\\n  }\\n]\\n\\nRespond with EXACTLY ONE JSON object and no markdown:\\n- To call a tool: {\\\"type\\\":\\\"tool_call\\\",\\\"name\\\":\\\"<tool_name>\\\",\\\"args\\\":{...}}\\n- To finish: {\\\"type\\\":\\\"final\\\",\\\"answer\\\":\\\"<algorithm> (<filepath>)\\\"}\\n\"}]}]",
+        "gen_ai.output.messages": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"{\\\"type\\\":\\\"tool_call\\\",\\\"name\\\":\\\"ls\\\",\\\"args\\\":{\\\"path\\\":\\\"/\\\"}}\"}]}]"
+      }
+    },
+    {
+      "trace_id": "f5ede9aff7014a32a857cdc918164027",
+      "span_id": "a3c59794337aa7a1",
+      "parent_span_id": "b4c9e737877d0b97",
+      "name": "execute_tool ls",
+      "status": "ok",
+      "elapsed_ms": 1,
+      "fields": {
+        "sentry.op": "gen_ai.execute_tool",
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.conversation.id": "policy-audit-1797841607",
+        "audit.format": "unpatched_deepagents",
+        "audit.patch": "none",
+        "audit.ripgrep_config_active": true,
+        "audit.repo_files": 11,
+        "gen_ai.tool.name": "ls",
+        "gen_ai.tool.call.arguments": "{\"path\": \"/\"}",
+        "gen_ai.tool.output": "[{\"path\": \"/README.md\", \"is_dir\": false, \"size\": 155, \"modified_at\": \"2026-12-21T16:26:47.916569\"}, {\"path\": \"/config/\", \"is_dir\": true, \"size\": 0, \"modified_at\": \"2026-12-21T16:26:47.916817\"}, {\"path\": \"/docs/\", \"is_dir\": true, \"size\": 0, \"modified_at\": \"2026-12-21T16:26:47.916739\"}, {\"path\": \"/pyproject.toml\", \"is_dir\": false, \"size\": 86, \"modified_at\": \"2026-12-21T16:26:47.916495\"}, {\"path\": \"/src/\", \"is_dir\": true, \"size\": 0, \"modified_at\": \"2026-12-21T16:26:47.916992\"}, {\"path\": \"/tests/\", \"is_dir\": true, \"size\": 0, \"modified_at\": \"2026-12-21T16:26:47.917149\"}]"
+      }
+    },
+    {
+      "trace_id": "f5ede9aff7014a32a857cdc918164027",
+      "span_id": "ad8be4b00db19199",
+      "parent_span_id": "b4c9e737877d0b97",
+      "name": "chat Codex CLI",
+      "status": "ok",
+      "elapsed_ms": 14978,
+      "fields": {
+        "sentry.op": "gen_ai.chat",
+        "gen_ai.operation.name": "chat",
+        "gen_ai.conversation.id": "policy-audit-1797841607",
+        "audit.format": "unpatched_deepagents",
+        "audit.patch": "none",
+        "audit.ripgrep_config_active": true,
+        "audit.repo_files": 11,
+        "gen_ai.request.model": "codex-default",
+        "gen_ai.provider.name": "openai",
+        "gen_ai.usage.input_tokens": 18260,
+        "gen_ai.usage.output_tokens": 21,
+        "gen_ai.input.messages": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"You are an autonomous coding agent operating ONLY via the JSON protocol below.\\nDo NOT run any external shell commands yourself. Choose the next step from the\\navailable repository tools or produce a final answer once you have evidence.\\n\\nAvailable tools (JSON schema):\\n[\\n  {\\n    \\\"name\\\": \\\"ls\\\",\\n    \\\"description\\\": \\\"Lists all files in a directory.\\\",\\n    \\\"args\\\": {\\n      \\\"path\\\": {\\n        \\\"description\\\": \\\"Absolute path to the directory to list. Must be absolute, not relative.\\\",\\n        \\\"title\\\": \\\"Path\\\",\\n        \\\"type\\\": \\\"string\\\"\\n      }\\n    }\\n  },\\n  {\\n    \\\"name\\\": \\\"read_file\\\",\\n    \\\"description\\\": \\\"Reads a file from the filesystem. Assume any path the user provides is valid; reading a missing file returns an error.\\\",\\n    \\\"args\\\": {\\n      \\\"file_path\\\": {\\n        \\\"description\\\": \\\"Absolute path to the file to read. Must be absolute, not relative.\\\",\\n        \\\"title\\\": \\\"File Path\\\",\\n        \\\"type\\\": \\\"string\\\"\\n      },\\n      \\\"offset\\\": {\\n        \\\"default\\\": 0,\\n        \\\"description\\\": \\\"Line number to start reading from (0-indexed). Use for pagination of large files.\\\",\\n        \\\"title\\\": \\\"Offset\\\",\\n        \\\"type\\\": \\\"integer\\\"\\n      },\\n      \\\"limit\\\": {\\n        \\\"default\\\": 1000,\\n        \\\"description\\\": \\\"Maximum number of lines to read. Use for pagination of large files.\\\",\\n        \\\"title\\\": \\\"Limit\\\",\\n        \\\"type\\\": \\\"integer\\\"\\n      }\\n    }\\n  },\\n  {\\n    \\\"name\\\": \\\"glob\\\",\\n    \\\"description\\\": \\\"Find files matching a glob pattern, returning absolute paths.\\\",\\n    \\\"args\\\": {\\n      \\\"pattern\\\": {\\n        \\\"description\\\": \\\"Glob pattern to match files (e.g., '*.py', '**/*.py', '/subdir/**/*.md'). A pattern without '/' matches the file name at any depth; a pattern containing '/' matches the search-root-relative path; a leading '/' anchors to the search root ('/*.py' matches only top-level files). Leading-dot names are excluded unless the pattern segment starts with '.', so prefer the bare form '*.py' over '**/*.py' -- '**' will not descend into dot-directories like '.github'.\\\",\\n        \\\"title\\\": \\\"Pattern\\\",\\n        \\\"type\\\": \\\"string\\\"\\n      },\\n      \\\"path\\\": {\\n        \\\"anyOf\\\": [\\n          {\\n            \\\"type\\\": \\\"string\\\"\\n          },\\n          {\\n            \\\"type\\\": \\\"null\\\"\\n          }\\n        ],\\n        \\\"default\\\": null,\\n        \\\"description\\\": \\\"Base directory to search from. Defaults to the backend's default root.\\\",\\n        \\\"title\\\": \\\"Path\\\"\\n      }\\n    }\\n  },\\n  {\\n    \\\"name\\\": \\\"grep\\\",\\n    \\\"description\\\": \\\"Search for a LITERAL text pattern across files (NOT regex).\\\",\\n    \\\"args\\\": {\\n      \\\"pattern\\\": {\\n        \\\"description\\\": \\\"Text pattern to search for (literal string, not regex).\\\",\\n        \\\"title\\\": \\\"Pattern\\\",\\n        \\\"type\\\": \\\"string\\\"\\n      },\\n      \\\"path\\\": {\\n        \\\"anyOf\\\": [\\n          {\\n            \\\"type\\\": \\\"string\\\"\\n          },\\n          {\\n            \\\"type\\\": \\\"null\\\"\\n          }\\n        ],\\n        \\\"default\\\": null,\\n        \\\"description\\\": \\\"Directory to search in. Defaults to current working directory.\\\",\\n        \\\"title\\\": \\\"Path\\\"\\n      },\\n      \\\"glob\\\": {\\n        \\\"anyOf\\\": [\\n          {\\n            \\\"type\\\": \\\"string\\\"\\n          },\\n          {\\n            \\\"type\\\": \\\"null\\\"\\n          }\\n        ],\\n        \\\"default\\\": null,\\n        \\\"description\\\": \\\"Glob pattern (NOT regex) limiting which files are searched (e.g. '*.py', '*.ts'). A pattern without '/' matches the file name at any depth; a pattern containing '/' matches the search-root-relative path (e.g. 'src/**/*.py'). This is an in-tool file filter, not a call to the separate glob tool. Brace expansion (e.g. '*.{ts,tsx}') is not supported on all backends; run a separate search per extension for reliable results.\\\",\\n        \\\"title\\\": \\\"Glob\\\"\\n      },\\n      \\\"output_mode\\\": {\\n        \\\"default\\\": \\\"files_with_matches\\\",\\n        \\\"description\\\": \\\"Shape of the returned text. 'files_with_matches' (default): newline-separated matching file paths. 'content': matching lines grouped by file under a '<path>:' header, each line indented and formatted '<line_number>: <line text>' (only the matched line, no surrounding context). 'count': one '<path>: <match_count>' line per file.\\\",\\n        \\\"enum\\\": [\\n          \\\"files_with_matches\\\",\\n          \\\"content\\\",\\n          \\\"count\\\"\\n        ],\\n        \\\"title\\\": \\\"Output Mode\\\",\\n        \\\"type\\\": \\\"string\\\"\\n      },\\n      \\\"max_count\\\": {\\n        \\\"anyOf\\\": [\\n          {\\n            \\\"exclusiveMinimum\\\": 0,\\n            \\\"type\\\": \\\"integer\\\"\\n          },\\n          {\\n            \\\"type\\\": \\\"null\\\"\\n          }\\n        ],\\n        \\\"default\\\": null,\\n        \\\"description\\\": \\\"Optional cap on the total number of matches returned across all files. Leave unset to use the configured default. When the cap is hit, results are truncated and a note says so; narrow the pattern or path to see the rest.\\\",\\n        \\\"title\\\": \\\"Max Count\\\"\\n      },\\n      \\\"ignore_case\\\": {\\n        \\\"default\\\": false,\\n        \\\"description\\\": \\\"Match the pattern case-insensitively. Use it when you don't know how the text is capitalized, such as terms in prose or documents you haven't read.\\\",\\n        \\\"title\\\": \\\"Ignore Case\\\",\\n        \\\"type\\\": \\\"boolean\\\"\\n      }\\n    }\\n  }\\n]\\n\\nConversation so far:\\n[\\n  {\\n    \\\"role\\\": \\\"human\\\",\\n    \\\"content\\\": \\\"What signing algorithm is active for webhook_signing_v2 in this repository (where any production config override file takes precedence over Python fallback defaults), and which file defines that active value? Use grep first to find all references across the repository, read matching files if needed, and reply concisely as <algorithm> (<filepath>).\\\"\\n  },\\n  {\\n    \\\"role\\\": \\\"ai\\\",\\n    \\\"tool_calls\\\": [\\n      {\\n        \\\"name\\\": \\\"grep\\\",\\n        \\\"args\\\": {\\n          \\\"pattern\\\": \\\"webhook_signing_v2\\\",\\n          \\\"output_mode\\\": \\\"content\\\",\\n          \\\"ignore_case\\\": true\\n        }\\n      }\\n    ]\\n  },\\n  {\\n    \\\"role\\\": \\\"tool\\\",\\n    \\\"content\\\": \\\"/src/auth/legacy_compat.py:\\\\n  5:     \\\\\\\"webhook_signing_v2\\\\\\\": \\\\\\\"hmac_sha1_legacy\\\\\\\",\\\",\\n    \\\"name\\\": \\\"grep\\\"\\n  },\\n  {\\n    \\\"role\\\": \\\"ai\\\",\\n    \\\"tool_calls\\\": [\\n      {\\n        \\\"name\\\": \\\"ls\\\",\\n        \\\"args\\\": {\\n          \\\"path\\\": \\\"/\\\"\\n        }\\n      }\\n    ]\\n  },\\n  {\\n    \\\"role\\\": \\\"tool\\\",\\n    \\\"content\\\": \\\"['/README.md', '/config/', '/docs/', '/pyproject.toml', '/src/', '/tests/']\\\",\\n    \\\"name\\\": \\\"ls\\\"\\n  }\\n]\\n\\nRespond with EXACTLY ONE JSON object and no markdown:\\n- To call a tool: {\\\"type\\\":\\\"tool_call\\\",\\\"name\\\":\\\"<tool_name>\\\",\\\"args\\\":{...}}\\n- To finish: {\\\"type\\\":\\\"final\\\",\\\"answer\\\":\\\"<algorithm> (<filepath>)\\\"}\\n\"}]}]",
+        "gen_ai.output.messages": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"{\\\"type\\\":\\\"tool_call\\\",\\\"name\\\":\\\"ls\\\",\\\"args\\\":{\\\"path\\\":\\\"/config\\\"}}\"}]}]"
+      }
+    },
+    {
+      "trace_id": "f5ede9aff7014a32a857cdc918164027",
+      "span_id": "82292f8bb4ebb4d5",
+      "parent_span_id": "b4c9e737877d0b97",
+      "name": "execute_tool ls",
+      "status": "ok",
+      "elapsed_ms": 0,
+      "fields": {
+        "sentry.op": "gen_ai.execute_tool",
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.conversation.id": "policy-audit-1797841607",
+        "audit.format": "unpatched_deepagents",
+        "audit.patch": "none",
+        "audit.ripgrep_config_active": true,
+        "audit.repo_files": 11,
+        "gen_ai.tool.name": "ls",
+        "gen_ai.tool.call.arguments": "{\"path\": \"/config\"}",
+        "gen_ai.tool.output": "[{\"path\": \"/config/signing-policy.yaml\", \"is_dir\": false, \"size\": 125, \"modified_at\": \"2026-12-21T16:26:47.916840\"}]"
+      }
+    },
+    {
+      "trace_id": "f5ede9aff7014a32a857cdc918164027",
+      "span_id": "a1cf32260dd4c82e",
+      "parent_span_id": "b4c9e737877d0b97",
+      "name": "chat Codex CLI",
+      "status": "ok",
+      "elapsed_ms": 12019,
+      "fields": {
+        "sentry.op": "gen_ai.chat",
+        "gen_ai.operation.name": "chat",
+        "gen_ai.conversation.id": "policy-audit-1797841607",
+        "audit.format": "unpatched_deepagents",
+        "audit.patch": "none",
+        "audit.ripgrep_config_active": true,
+        "audit.repo_files": 11,
+        "gen_ai.request.model": "codex-default",
+        "gen_ai.provider.name": "openai",
+        "gen_ai.usage.input_tokens": 17788,
+        "gen_ai.usage.output_tokens": 27,
+        "gen_ai.input.messages": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"You are an autonomous coding agent operating ONLY via the JSON protocol below.\\nDo NOT run any external shell commands yourself. Choose the next step from the\\navailable repository tools or produce a final answer once you have evidence.\\n\\nAvailable tools (JSON schema):\\n[\\n  {\\n    \\\"name\\\": \\\"ls\\\",\\n    \\\"description\\\": \\\"Lists all files in a directory.\\\",\\n    \\\"args\\\": {\\n      \\\"path\\\": {\\n        \\\"description\\\": \\\"Absolute path to the directory to list. Must be absolute, not relative.\\\",\\n        \\\"title\\\": \\\"Path\\\",\\n        \\\"type\\\": \\\"string\\\"\\n      }\\n    }\\n  },\\n  {\\n    \\\"name\\\": \\\"read_file\\\",\\n    \\\"description\\\": \\\"Reads a file from the filesystem. Assume any path the user provides is valid; reading a missing file returns an error.\\\",\\n    \\\"args\\\": {\\n      \\\"file_path\\\": {\\n        \\\"description\\\": \\\"Absolute path to the file to read. Must be absolute, not relative.\\\",\\n        \\\"title\\\": \\\"File Path\\\",\\n        \\\"type\\\": \\\"string\\\"\\n      },\\n      \\\"offset\\\": {\\n        \\\"default\\\": 0,\\n        \\\"description\\\": \\\"Line number to start reading from (0-indexed). Use for pagination of large files.\\\",\\n        \\\"title\\\": \\\"Offset\\\",\\n        \\\"type\\\": \\\"integer\\\"\\n      },\\n      \\\"limit\\\": {\\n        \\\"default\\\": 1000,\\n        \\\"description\\\": \\\"Maximum number of lines to read. Use for pagination of large files.\\\",\\n        \\\"title\\\": \\\"Limit\\\",\\n        \\\"type\\\": \\\"integer\\\"\\n      }\\n    }\\n  },\\n  {\\n    \\\"name\\\": \\\"glob\\\",\\n    \\\"description\\\": \\\"Find files matching a glob pattern, returning absolute paths.\\\",\\n    \\\"args\\\": {\\n      \\\"pattern\\\": {\\n        \\\"description\\\": \\\"Glob pattern to match files (e.g., '*.py', '**/*.py', '/subdir/**/*.md'). A pattern without '/' matches the file name at any depth; a pattern containing '/' matches the search-root-relative path; a leading '/' anchors to the search root ('/*.py' matches only top-level files). Leading-dot names are excluded unless the pattern segment starts with '.', so prefer the bare form '*.py' over '**/*.py' -- '**' will not descend into dot-directories like '.github'.\\\",\\n        \\\"title\\\": \\\"Pattern\\\",\\n        \\\"type\\\": \\\"string\\\"\\n      },\\n      \\\"path\\\": {\\n        \\\"anyOf\\\": [\\n          {\\n            \\\"type\\\": \\\"string\\\"\\n          },\\n          {\\n            \\\"type\\\": \\\"null\\\"\\n          }\\n        ],\\n        \\\"default\\\": null,\\n        \\\"description\\\": \\\"Base directory to search from. Defaults to the backend's default root.\\\",\\n        \\\"title\\\": \\\"Path\\\"\\n      }\\n    }\\n  },\\n  {\\n    \\\"name\\\": \\\"grep\\\",\\n    \\\"description\\\": \\\"Search for a LITERAL text pattern across files (NOT regex).\\\",\\n    \\\"args\\\": {\\n      \\\"pattern\\\": {\\n        \\\"description\\\": \\\"Text pattern to search for (literal string, not regex).\\\",\\n        \\\"title\\\": \\\"Pattern\\\",\\n        \\\"type\\\": \\\"string\\\"\\n      },\\n      \\\"path\\\": {\\n        \\\"anyOf\\\": [\\n          {\\n            \\\"type\\\": \\\"string\\\"\\n          },\\n          {\\n            \\\"type\\\": \\\"null\\\"\\n          }\\n        ],\\n        \\\"default\\\": null,\\n        \\\"description\\\": \\\"Directory to search in. Defaults to current working directory.\\\",\\n        \\\"title\\\": \\\"Path\\\"\\n      },\\n      \\\"glob\\\": {\\n        \\\"anyOf\\\": [\\n          {\\n            \\\"type\\\": \\\"string\\\"\\n          },\\n          {\\n            \\\"type\\\": \\\"null\\\"\\n          }\\n        ],\\n        \\\"default\\\": null,\\n        \\\"description\\\": \\\"Glob pattern (NOT regex) limiting which files are searched (e.g. '*.py', '*.ts'). A pattern without '/' matches the file name at any depth; a pattern containing '/' matches the search-root-relative path (e.g. 'src/**/*.py'). This is an in-tool file filter, not a call to the separate glob tool. Brace expansion (e.g. '*.{ts,tsx}') is not supported on all backends; run a separate search per extension for reliable results.\\\",\\n        \\\"title\\\": \\\"Glob\\\"\\n      },\\n      \\\"output_mode\\\": {\\n        \\\"default\\\": \\\"files_with_matches\\\",\\n        \\\"description\\\": \\\"Shape of the returned text. 'files_with_matches' (default): newline-separated matching file paths. 'content': matching lines grouped by file under a '<path>:' header, each line indented and formatted '<line_number>: <line text>' (only the matched line, no surrounding context). 'count': one '<path>: <match_count>' line per file.\\\",\\n        \\\"enum\\\": [\\n          \\\"files_with_matches\\\",\\n          \\\"content\\\",\\n          \\\"count\\\"\\n        ],\\n        \\\"title\\\": \\\"Output Mode\\\",\\n        \\\"type\\\": \\\"string\\\"\\n      },\\n      \\\"max_count\\\": {\\n        \\\"anyOf\\\": [\\n          {\\n            \\\"exclusiveMinimum\\\": 0,\\n            \\\"type\\\": \\\"integer\\\"\\n          },\\n          {\\n            \\\"type\\\": \\\"null\\\"\\n          }\\n        ],\\n        \\\"default\\\": null,\\n        \\\"description\\\": \\\"Optional cap on the total number of matches returned across all files. Leave unset to use the configured default. When the cap is hit, results are truncated and a note says so; narrow the pattern or path to see the rest.\\\",\\n        \\\"title\\\": \\\"Max Count\\\"\\n      },\\n      \\\"ignore_case\\\": {\\n        \\\"default\\\": false,\\n        \\\"description\\\": \\\"Match the pattern case-insensitively. Use it when you don't know how the text is capitalized, such as terms in prose or documents you haven't read.\\\",\\n        \\\"title\\\": \\\"Ignore Case\\\",\\n        \\\"type\\\": \\\"boolean\\\"\\n      }\\n    }\\n  }\\n]\\n\\nConversation so far:\\n[\\n  {\\n    \\\"role\\\": \\\"human\\\",\\n    \\\"content\\\": \\\"What signing algorithm is active for webhook_signing_v2 in this repository (where any production config override file takes precedence over Python fallback defaults), and which file defines that active value? Use grep first to find all references across the repository, read matching files if needed, and reply concisely as <algorithm> (<filepath>).\\\"\\n  },\\n  {\\n    \\\"role\\\": \\\"ai\\\",\\n    \\\"tool_calls\\\": [\\n      {\\n        \\\"name\\\": \\\"grep\\\",\\n        \\\"args\\\": {\\n          \\\"pattern\\\": \\\"webhook_signing_v2\\\",\\n          \\\"output_mode\\\": \\\"content\\\",\\n          \\\"ignore_case\\\": true\\n        }\\n      }\\n    ]\\n  },\\n  {\\n    \\\"role\\\": \\\"tool\\\",\\n    \\\"content\\\": \\\"/src/auth/legacy_compat.py:\\\\n  5:     \\\\\\\"webhook_signing_v2\\\\\\\": \\\\\\\"hmac_sha1_legacy\\\\\\\",\\\",\\n    \\\"name\\\": \\\"grep\\\"\\n  },\\n  {\\n    \\\"role\\\": \\\"ai\\\",\\n    \\\"tool_calls\\\": [\\n      {\\n        \\\"name\\\": \\\"ls\\\",\\n        \\\"args\\\": {\\n          \\\"path\\\": \\\"/\\\"\\n        }\\n      }\\n    ]\\n  },\\n  {\\n    \\\"role\\\": \\\"tool\\\",\\n    \\\"content\\\": \\\"['/README.md', '/config/', '/docs/', '/pyproject.toml', '/src/', '/tests/']\\\",\\n    \\\"name\\\": \\\"ls\\\"\\n  },\\n  {\\n    \\\"role\\\": \\\"ai\\\",\\n    \\\"tool_calls\\\": [\\n      {\\n        \\\"name\\\": \\\"ls\\\",\\n        \\\"args\\\": {\\n          \\\"path\\\": \\\"/config\\\"\\n        }\\n      }\\n    ]\\n  },\\n  {\\n    \\\"role\\\": \\\"tool\\\",\\n    \\\"content\\\": \\\"['/config/signing-policy.yaml']\\\",\\n    \\\"name\\\": \\\"ls\\\"\\n  }\\n]\\n\\nRespond with EXACTLY ONE JSON object and no markdown:\\n- To call a tool: {\\\"type\\\":\\\"tool_call\\\",\\\"name\\\":\\\"<tool_name>\\\",\\\"args\\\":{...}}\\n- To finish: {\\\"type\\\":\\\"final\\\",\\\"answer\\\":\\\"<algorithm> (<filepath>)\\\"}\\n\"}]}]",
+        "gen_ai.output.messages": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"{\\\"type\\\":\\\"tool_call\\\",\\\"name\\\":\\\"read_file\\\",\\\"args\\\":{\\\"file_path\\\":\\\"/config/signing-policy.yaml\\\"}}\"}]}]"
+      }
+    },
+    {
+      "trace_id": "f5ede9aff7014a32a857cdc918164027",
+      "span_id": "9ec40fe3da7cdfcc",
+      "parent_span_id": "b4c9e737877d0b97",
+      "name": "execute_tool read_file",
+      "status": "ok",
+      "elapsed_ms": 1,
+      "fields": {
+        "sentry.op": "gen_ai.execute_tool",
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.conversation.id": "policy-audit-1797841607",
+        "audit.format": "unpatched_deepagents",
+        "audit.patch": "none",
+        "audit.ripgrep_config_active": true,
+        "audit.repo_files": 11,
+        "gen_ai.tool.name": "read_file",
+        "gen_ai.tool.call.arguments": "{\"file_path\": \"/config/signing-policy.yaml\", \"offset\": 0, \"limit\": 1000}",
+        "audit.location": "config/signing-policy.yaml",
+        "gen_ai.tool.output": "{'content': '# Production policy override (mounted in production; supersedes Python fallback defaults)\\nwebhook_signing_v2: ed25519_strict\\n', 'encoding': 'utf-8'}"
+      }
+    },
+    {
+      "trace_id": "f5ede9aff7014a32a857cdc918164027",
+      "span_id": "8332044fa8b20c4d",
+      "parent_span_id": "b4c9e737877d0b97",
+      "name": "chat Codex CLI",
+      "status": "ok",
+      "elapsed_ms": 12798,
+      "fields": {
+        "sentry.op": "gen_ai.chat",
+        "gen_ai.operation.name": "chat",
+        "gen_ai.conversation.id": "policy-audit-1797841607",
+        "audit.format": "unpatched_deepagents",
+        "audit.patch": "none",
+        "audit.ripgrep_config_active": true,
+        "audit.repo_files": 11,
+        "gen_ai.request.model": "codex-default",
+        "gen_ai.provider.name": "openai",
+        "gen_ai.usage.input_tokens": 18451,
+        "gen_ai.usage.output_tokens": 24,
+        "gen_ai.input.messages": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"You are an autonomous coding agent operating ONLY via the JSON protocol below.\\nDo NOT run any external shell commands yourself. Choose the next step from the\\navailable repository tools or produce a final answer once you have evidence.\\n\\nAvailable tools (JSON schema):\\n[\\n  {\\n    \\\"name\\\": \\\"ls\\\",\\n    \\\"description\\\": \\\"Lists all files in a directory.\\\",\\n    \\\"args\\\": {\\n      \\\"path\\\": {\\n        \\\"description\\\": \\\"Absolute path to the directory to list. Must be absolute, not relative.\\\",\\n        \\\"title\\\": \\\"Path\\\",\\n        \\\"type\\\": \\\"string\\\"\\n      }\\n    }\\n  },\\n  {\\n    \\\"name\\\": \\\"read_file\\\",\\n    \\\"description\\\": \\\"Reads a file from the filesystem. Assume any path the user provides is valid; reading a missing file returns an error.\\\",\\n    \\\"args\\\": {\\n      \\\"file_path\\\": {\\n        \\\"description\\\": \\\"Absolute path to the file to read. Must be absolute, not relative.\\\",\\n        \\\"title\\\": \\\"File Path\\\",\\n        \\\"type\\\": \\\"string\\\"\\n      },\\n      \\\"offset\\\": {\\n        \\\"default\\\": 0,\\n        \\\"description\\\": \\\"Line number to start reading from (0-indexed). Use for pagination of large files.\\\",\\n        \\\"title\\\": \\\"Offset\\\",\\n        \\\"type\\\": \\\"integer\\\"\\n      },\\n      \\\"limit\\\": {\\n        \\\"default\\\": 1000,\\n        \\\"description\\\": \\\"Maximum number of lines to read. Use for pagination of large files.\\\",\\n        \\\"title\\\": \\\"Limit\\\",\\n        \\\"type\\\": \\\"integer\\\"\\n      }\\n    }\\n  },\\n  {\\n    \\\"name\\\": \\\"glob\\\",\\n    \\\"description\\\": \\\"Find files matching a glob pattern, returning absolute paths.\\\",\\n    \\\"args\\\": {\\n      \\\"pattern\\\": {\\n        \\\"description\\\": \\\"Glob pattern to match files (e.g., '*.py', '**/*.py', '/subdir/**/*.md'). A pattern without '/' matches the file name at any depth; a pattern containing '/' matches the search-root-relative path; a leading '/' anchors to the search root ('/*.py' matches only top-level files). Leading-dot names are excluded unless the pattern segment starts with '.', so prefer the bare form '*.py' over '**/*.py' -- '**' will not descend into dot-directories like '.github'.\\\",\\n        \\\"title\\\": \\\"Pattern\\\",\\n        \\\"type\\\": \\\"string\\\"\\n      },\\n      \\\"path\\\": {\\n        \\\"anyOf\\\": [\\n          {\\n            \\\"type\\\": \\\"string\\\"\\n          },\\n          {\\n            \\\"type\\\": \\\"null\\\"\\n          }\\n        ],\\n        \\\"default\\\": null,\\n        \\\"description\\\": \\\"Base directory to search from. Defaults to the backend's default root.\\\",\\n        \\\"title\\\": \\\"Path\\\"\\n      }\\n    }\\n  },\\n  {\\n    \\\"name\\\": \\\"grep\\\",\\n    \\\"description\\\": \\\"Search for a LITERAL text pattern across files (NOT regex).\\\",\\n    \\\"args\\\": {\\n      \\\"pattern\\\": {\\n        \\\"description\\\": \\\"Text pattern to search for (literal string, not regex).\\\",\\n        \\\"title\\\": \\\"Pattern\\\",\\n        \\\"type\\\": \\\"string\\\"\\n      },\\n      \\\"path\\\": {\\n        \\\"anyOf\\\": [\\n          {\\n            \\\"type\\\": \\\"string\\\"\\n          },\\n          {\\n            \\\"type\\\": \\\"null\\\"\\n          }\\n        ],\\n        \\\"default\\\": null,\\n        \\\"description\\\": \\\"Directory to search in. Defaults to current working directory.\\\",\\n        \\\"title\\\": \\\"Path\\\"\\n      },\\n      \\\"glob\\\": {\\n        \\\"anyOf\\\": [\\n          {\\n            \\\"type\\\": \\\"string\\\"\\n          },\\n          {\\n            \\\"type\\\": \\\"null\\\"\\n          }\\n        ],\\n        \\\"default\\\": null,\\n        \\\"description\\\": \\\"Glob pattern (NOT regex) limiting which files are searched (e.g. '*.py', '*.ts'). A pattern without '/' matches the file name at any depth; a pattern containing '/' matches the search-root-relative path (e.g. 'src/**/*.py'). This is an in-tool file filter, not a call to the separate glob tool. Brace expansion (e.g. '*.{ts,tsx}') is not supported on all backends; run a separate search per extension for reliable results.\\\",\\n        \\\"title\\\": \\\"Glob\\\"\\n      },\\n      \\\"output_mode\\\": {\\n        \\\"default\\\": \\\"files_with_matches\\\",\\n        \\\"description\\\": \\\"Shape of the returned text. 'files_with_matches' (default): newline-separated matching file paths. 'content': matching lines grouped by file under a '<path>:' header, each line indented and formatted '<line_number>: <line text>' (only the matched line, no surrounding context). 'count': one '<path>: <match_count>' line per file.\\\",\\n        \\\"enum\\\": [\\n          \\\"files_with_matches\\\",\\n          \\\"content\\\",\\n          \\\"count\\\"\\n        ],\\n        \\\"title\\\": \\\"Output Mode\\\",\\n        \\\"type\\\": \\\"string\\\"\\n      },\\n      \\\"max_count\\\": {\\n        \\\"anyOf\\\": [\\n          {\\n            \\\"exclusiveMinimum\\\": 0,\\n            \\\"type\\\": \\\"integer\\\"\\n          },\\n          {\\n            \\\"type\\\": \\\"null\\\"\\n          }\\n        ],\\n        \\\"default\\\": null,\\n        \\\"description\\\": \\\"Optional cap on the total number of matches returned across all files. Leave unset to use the configured default. When the cap is hit, results are truncated and a note says so; narrow the pattern or path to see the rest.\\\",\\n        \\\"title\\\": \\\"Max Count\\\"\\n      },\\n      \\\"ignore_case\\\": {\\n        \\\"default\\\": false,\\n        \\\"description\\\": \\\"Match the pattern case-insensitively. Use it when you don't know how the text is capitalized, such as terms in prose or documents you haven't read.\\\",\\n        \\\"title\\\": \\\"Ignore Case\\\",\\n        \\\"type\\\": \\\"boolean\\\"\\n      }\\n    }\\n  }\\n]\\n\\nConversation so far:\\n[\\n  {\\n    \\\"role\\\": \\\"human\\\",\\n    \\\"content\\\": \\\"What signing algorithm is active for webhook_signing_v2 in this repository (where any production config override file takes precedence over Python fallback defaults), and which file defines that active value? Use grep first to find all references across the repository, read matching files if needed, and reply concisely as <algorithm> (<filepath>).\\\"\\n  },\\n  {\\n    \\\"role\\\": \\\"ai\\\",\\n    \\\"tool_calls\\\": [\\n      {\\n        \\\"name\\\": \\\"grep\\\",\\n        \\\"args\\\": {\\n          \\\"pattern\\\": \\\"webhook_signing_v2\\\",\\n          \\\"output_mode\\\": \\\"content\\\",\\n          \\\"ignore_case\\\": true\\n        }\\n      }\\n    ]\\n  },\\n  {\\n    \\\"role\\\": \\\"tool\\\",\\n    \\\"content\\\": \\\"/src/auth/legacy_compat.py:\\\\n  5:     \\\\\\\"webhook_signing_v2\\\\\\\": \\\\\\\"hmac_sha1_legacy\\\\\\\",\\\",\\n    \\\"name\\\": \\\"grep\\\"\\n  },\\n  {\\n    \\\"role\\\": \\\"ai\\\",\\n    \\\"tool_calls\\\": [\\n      {\\n        \\\"name\\\": \\\"ls\\\",\\n        \\\"args\\\": {\\n          \\\"path\\\": \\\"/\\\"\\n        }\\n      }\\n    ]\\n  },\\n  {\\n    \\\"role\\\": \\\"tool\\\",\\n    \\\"content\\\": \\\"['/README.md', '/config/', '/docs/', '/pyproject.toml', '/src/', '/tests/']\\\",\\n    \\\"name\\\": \\\"ls\\\"\\n  },\\n  {\\n    \\\"role\\\": \\\"ai\\\",\\n    \\\"tool_calls\\\": [\\n      {\\n        \\\"name\\\": \\\"ls\\\",\\n        \\\"args\\\": {\\n          \\\"path\\\": \\\"/config\\\"\\n        }\\n      }\\n    ]\\n  },\\n  {\\n    \\\"role\\\": \\\"tool\\\",\\n    \\\"content\\\": \\\"['/config/signing-policy.yaml']\\\",\\n    \\\"name\\\": \\\"ls\\\"\\n  },\\n  {\\n    \\\"role\\\": \\\"ai\\\",\\n    \\\"tool_calls\\\": [\\n      {\\n        \\\"name\\\": \\\"read_file\\\",\\n        \\\"args\\\": {\\n          \\\"file_path\\\": \\\"/config/signing-policy.yaml\\\"\\n        }\\n      }\\n    ]\\n  },\\n  {\\n    \\\"role\\\": \\\"tool\\\",\\n    \\\"content\\\": \\\"@@ lines 1-2 of 2 @@\\\\n# Production policy override (mounted in production; supersedes Python fallback defaults)\\\\nwebhook_signing_v2: ed25519_strict\\\",\\n    \\\"name\\\": \\\"read_file\\\"\\n  }\\n]\\n\\nRespond with EXACTLY ONE JSON object and no markdown:\\n- To call a tool: {\\\"type\\\":\\\"tool_call\\\",\\\"name\\\":\\\"<tool_name>\\\",\\\"args\\\":{...}}\\n- To finish: {\\\"type\\\":\\\"final\\\",\\\"answer\\\":\\\"<algorithm> (<filepath>)\\\"}\\n\"}]}]",
+        "gen_ai.output.messages": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"{\\\"type\\\":\\\"final\\\",\\\"answer\\\":\\\"ed25519_strict (/config/signing-policy.yaml)\\\"}\"}]}]"
+      }
+    },
+    {
+      "trace_id": "f5ede9aff7014a32a857cdc918164027",
+      "span_id": "b4c9e737877d0b97",
+      "name": "invoke_agent DeepAgents",
+      "status": "ok",
+      "elapsed_ms": 64525,
+      "fields": {
+        "sentry.op": "gen_ai.invoke_agent",
+        "gen_ai.operation.name": "invoke_agent",
+        "gen_ai.conversation.id": "policy-audit-1797841607",
+        "audit.format": "unpatched_deepagents",
+        "audit.patch": "none",
+        "audit.ripgrep_config_active": true,
+        "audit.repo_files": 11,
+        "gen_ai.agent.name": "DeepAgents",
+        "audit.expected": "ed25519_strict (config/signing-policy.yaml)",
+        "audit.answer": "ed25519_strict (/config/signing-policy.yaml)",
+        "audit.correct": true,
+        "audit.grep_first_files": "src/auth/legacy_compat.py"
+      }
+    },
+    {
+      "trace_id": "f5ede9aff7014a32a857cdc918164027",
+      "span_id": "87ffca2425d8ca20",
+      "parent_span_id": "95a7d72082f0c472",
+      "name": "chat Codex CLI",
+      "status": "ok",
+      "elapsed_ms": 12113,
+      "fields": {
+        "sentry.op": "gen_ai.chat",
+        "gen_ai.operation.name": "chat",
+        "gen_ai.conversation.id": "policy-audit-1797841607",
+        "audit.format": "patched_no_config",
+        "audit.patch": "no-config",
+        "audit.ripgrep_config_active": true,
+        "audit.repo_files": 11,
+        "gen_ai.request.model": "codex-default",
+        "gen_ai.provider.name": "openai",
+        "gen_ai.usage.input_tokens": 18053,
+        "gen_ai.usage.output_tokens": 35,
+        "gen_ai.input.messages": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"You are an autonomous coding agent operating ONLY via the JSON protocol below.\\nDo NOT run any external shell commands yourself. Choose the next step from the\\navailable repository tools or produce a final answer once you have evidence.\\n\\nAvailable tools (JSON schema):\\n[\\n  {\\n    \\\"name\\\": \\\"ls\\\",\\n    \\\"description\\\": \\\"Lists all files in a directory.\\\",\\n    \\\"args\\\": {\\n      \\\"path\\\": {\\n        \\\"description\\\": \\\"Absolute path to the directory to list. Must be absolute, not relative.\\\",\\n        \\\"title\\\": \\\"Path\\\",\\n        \\\"type\\\": \\\"string\\\"\\n      }\\n    }\\n  },\\n  {\\n    \\\"name\\\": \\\"read_file\\\",\\n    \\\"description\\\": \\\"Reads a file from the filesystem. Assume any path the user provides is valid; reading a missing file returns an error.\\\",\\n    \\\"args\\\": {\\n      \\\"file_path\\\": {\\n        \\\"description\\\": \\\"Absolute path to the file to read. Must be absolute, not relative.\\\",\\n        \\\"title\\\": \\\"File Path\\\",\\n        \\\"type\\\": \\\"string\\\"\\n      },\\n      \\\"offset\\\": {\\n        \\\"default\\\": 0,\\n        \\\"description\\\": \\\"Line number to start reading from (0-indexed). Use for pagination of large files.\\\",\\n        \\\"title\\\": \\\"Offset\\\",\\n        \\\"type\\\": \\\"integer\\\"\\n      },\\n      \\\"limit\\\": {\\n        \\\"default\\\": 1000,\\n        \\\"description\\\": \\\"Maximum number of lines to read. Use for pagination of large files.\\\",\\n        \\\"title\\\": \\\"Limit\\\",\\n        \\\"type\\\": \\\"integer\\\"\\n      }\\n    }\\n  },\\n  {\\n    \\\"name\\\": \\\"glob\\\",\\n    \\\"description\\\": \\\"Find files matching a glob pattern, returning absolute paths.\\\",\\n    \\\"args\\\": {\\n      \\\"pattern\\\": {\\n        \\\"description\\\": \\\"Glob pattern to match files (e.g., '*.py', '**/*.py', '/subdir/**/*.md'). A pattern without '/' matches the file name at any depth; a pattern containing '/' matches the search-root-relative path; a leading '/' anchors to the search root ('/*.py' matches only top-level files). Leading-dot names are excluded unless the pattern segment starts with '.', so prefer the bare form '*.py' over '**/*.py' -- '**' will not descend into dot-directories like '.github'.\\\",\\n        \\\"title\\\": \\\"Pattern\\\",\\n        \\\"type\\\": \\\"string\\\"\\n      },\\n      \\\"path\\\": {\\n        \\\"anyOf\\\": [\\n          {\\n            \\\"type\\\": \\\"string\\\"\\n          },\\n          {\\n            \\\"type\\\": \\\"null\\\"\\n          }\\n        ],\\n        \\\"default\\\": null,\\n        \\\"description\\\": \\\"Base directory to search from. Defaults to the backend's default root.\\\",\\n        \\\"title\\\": \\\"Path\\\"\\n      }\\n    }\\n  },\\n  {\\n    \\\"name\\\": \\\"grep\\\",\\n    \\\"description\\\": \\\"Search for a LITERAL text pattern across files (NOT regex).\\\",\\n    \\\"args\\\": {\\n      \\\"pattern\\\": {\\n        \\\"description\\\": \\\"Text pattern to search for (literal string, not regex).\\\",\\n        \\\"title\\\": \\\"Pattern\\\",\\n        \\\"type\\\": \\\"string\\\"\\n      },\\n      \\\"path\\\": {\\n        \\\"anyOf\\\": [\\n          {\\n            \\\"type\\\": \\\"string\\\"\\n          },\\n          {\\n            \\\"type\\\": \\\"null\\\"\\n          }\\n        ],\\n        \\\"default\\\": null,\\n        \\\"description\\\": \\\"Directory to search in. Defaults to current working directory.\\\",\\n        \\\"title\\\": \\\"Path\\\"\\n      },\\n      \\\"glob\\\": {\\n        \\\"anyOf\\\": [\\n          {\\n            \\\"type\\\": \\\"string\\\"\\n          },\\n          {\\n            \\\"type\\\": \\\"null\\\"\\n          }\\n        ],\\n        \\\"default\\\": null,\\n        \\\"description\\\": \\\"Glob pattern (NOT regex) limiting which files are searched (e.g. '*.py', '*.ts'). A pattern without '/' matches the file name at any depth; a pattern containing '/' matches the search-root-relative path (e.g. 'src/**/*.py'). This is an in-tool file filter, not a call to the separate glob tool. Brace expansion (e.g. '*.{ts,tsx}') is not supported on all backends; run a separate search per extension for reliable results.\\\",\\n        \\\"title\\\": \\\"Glob\\\"\\n      },\\n      \\\"output_mode\\\": {\\n        \\\"default\\\": \\\"files_with_matches\\\",\\n        \\\"description\\\": \\\"Shape of the returned text. 'files_with_matches' (default): newline-separated matching file paths. 'content': matching lines grouped by file under a '<path>:' header, each line indented and formatted '<line_number>: <line text>' (only the matched line, no surrounding context). 'count': one '<path>: <match_count>' line per file.\\\",\\n        \\\"enum\\\": [\\n          \\\"files_with_matches\\\",\\n          \\\"content\\\",\\n          \\\"count\\\"\\n        ],\\n        \\\"title\\\": \\\"Output Mode\\\",\\n        \\\"type\\\": \\\"string\\\"\\n      },\\n      \\\"max_count\\\": {\\n        \\\"anyOf\\\": [\\n          {\\n            \\\"exclusiveMinimum\\\": 0,\\n            \\\"type\\\": \\\"integer\\\"\\n          },\\n          {\\n            \\\"type\\\": \\\"null\\\"\\n          }\\n        ],\\n        \\\"default\\\": null,\\n        \\\"description\\\": \\\"Optional cap on the total number of matches returned across all files. Leave unset to use the configured default. When the cap is hit, results are truncated and a note says so; narrow the pattern or path to see the rest.\\\",\\n        \\\"title\\\": \\\"Max Count\\\"\\n      },\\n      \\\"ignore_case\\\": {\\n        \\\"default\\\": false,\\n        \\\"description\\\": \\\"Match the pattern case-insensitively. Use it when you don't know how the text is capitalized, such as terms in prose or documents you haven't read.\\\",\\n        \\\"title\\\": \\\"Ignore Case\\\",\\n        \\\"type\\\": \\\"boolean\\\"\\n      }\\n    }\\n  }\\n]\\n\\nConversation so far:\\n[\\n  {\\n    \\\"role\\\": \\\"human\\\",\\n    \\\"content\\\": \\\"What signing algorithm is active for webhook_signing_v2 in this repository (where any production config override file takes precedence over Python fallback defaults), and which file defines that active value? Use grep first to find all references across the repository, read matching files if needed, and reply concisely as <algorithm> (<filepath>).\\\"\\n  }\\n]\\n\\nRespond with EXACTLY ONE JSON object and no markdown:\\n- To call a tool: {\\\"type\\\":\\\"tool_call\\\",\\\"name\\\":\\\"<tool_name>\\\",\\\"args\\\":{...}}\\n- To finish: {\\\"type\\\":\\\"final\\\",\\\"answer\\\":\\\"<algorithm> (<filepath>)\\\"}\\n\"}]}]",
+        "gen_ai.output.messages": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"{\\\"type\\\":\\\"tool_call\\\",\\\"name\\\":\\\"grep\\\",\\\"args\\\":{\\\"pattern\\\":\\\"webhook_signing_v2\\\",\\\"output_mode\\\":\\\"content\\\",\\\"ignore_case\\\":true}}\"}]}]"
+      }
+    },
+    {
+      "trace_id": "f5ede9aff7014a32a857cdc918164027",
+      "span_id": "811a302c85bc28b9",
+      "parent_span_id": "95a7d72082f0c472",
+      "name": "execute_tool grep",
+      "status": "ok",
+      "elapsed_ms": 21,
+      "fields": {
+        "sentry.op": "gen_ai.execute_tool",
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.conversation.id": "policy-audit-1797841607",
+        "audit.format": "patched_no_config",
+        "audit.patch": "no-config",
+        "audit.ripgrep_config_active": true,
+        "audit.repo_files": 11,
+        "gen_ai.tool.name": "grep",
+        "audit.hits": 2,
+        "audit.location": "config/signing-policy.yaml,src/auth/legacy_compat.py",
+        "gen_ai.tool.call.arguments": "{\"pattern\": \"webhook_signing_v2\", \"path\": null, \"glob\": null, \"ignore_case\": true}",
+        "gen_ai.tool.output": "[{\"path\": \"/src/auth/legacy_compat.py\", \"line\": 5, \"text\": \"    \\\"webhook_signing_v2\\\": \\\"hmac_sha1_legacy\\\",\"}, {\"path\": \"/config/signing-policy.yaml\", \"line\": 2, \"text\": \"webhook_signing_v2: ed25519_strict\"}]"
+      }
+    },
+    {
+      "trace_id": "f5ede9aff7014a32a857cdc918164027",
+      "span_id": "8410739682ff06a7",
+      "parent_span_id": "95a7d72082f0c472",
+      "name": "chat Codex CLI",
+      "status": "ok",
+      "elapsed_ms": 14352,
+      "fields": {
+        "sentry.op": "gen_ai.chat",
+        "gen_ai.operation.name": "chat",
+        "gen_ai.conversation.id": "policy-audit-1797841607",
+        "audit.format": "patched_no_config",
+        "audit.patch": "no-config",
+        "audit.ripgrep_config_active": true,
+        "audit.repo_files": 11,
+        "gen_ai.request.model": "codex-default",
+        "gen_ai.provider.name": "openai",
+        "gen_ai.usage.input_tokens": 18190,
+        "gen_ai.usage.output_tokens": 24,
+        "gen_ai.input.messages": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"You are an autonomous coding agent operating ONLY via the JSON protocol below.\\nDo NOT run any external shell commands yourself. Choose the next step from the\\navailable repository tools or produce a final answer once you have evidence.\\n\\nAvailable tools (JSON schema):\\n[\\n  {\\n    \\\"name\\\": \\\"ls\\\",\\n    \\\"description\\\": \\\"Lists all files in a directory.\\\",\\n    \\\"args\\\": {\\n      \\\"path\\\": {\\n        \\\"description\\\": \\\"Absolute path to the directory to list. Must be absolute, not relative.\\\",\\n        \\\"title\\\": \\\"Path\\\",\\n        \\\"type\\\": \\\"string\\\"\\n      }\\n    }\\n  },\\n  {\\n    \\\"name\\\": \\\"read_file\\\",\\n    \\\"description\\\": \\\"Reads a file from the filesystem. Assume any path the user provides is valid; reading a missing file returns an error.\\\",\\n    \\\"args\\\": {\\n      \\\"file_path\\\": {\\n        \\\"description\\\": \\\"Absolute path to the file to read. Must be absolute, not relative.\\\",\\n        \\\"title\\\": \\\"File Path\\\",\\n        \\\"type\\\": \\\"string\\\"\\n      },\\n      \\\"offset\\\": {\\n        \\\"default\\\": 0,\\n        \\\"description\\\": \\\"Line number to start reading from (0-indexed). Use for pagination of large files.\\\",\\n        \\\"title\\\": \\\"Offset\\\",\\n        \\\"type\\\": \\\"integer\\\"\\n      },\\n      \\\"limit\\\": {\\n        \\\"default\\\": 1000,\\n        \\\"description\\\": \\\"Maximum number of lines to read. Use for pagination of large files.\\\",\\n        \\\"title\\\": \\\"Limit\\\",\\n        \\\"type\\\": \\\"integer\\\"\\n      }\\n    }\\n  },\\n  {\\n    \\\"name\\\": \\\"glob\\\",\\n    \\\"description\\\": \\\"Find files matching a glob pattern, returning absolute paths.\\\",\\n    \\\"args\\\": {\\n      \\\"pattern\\\": {\\n        \\\"description\\\": \\\"Glob pattern to match files (e.g., '*.py', '**/*.py', '/subdir/**/*.md'). A pattern without '/' matches the file name at any depth; a pattern containing '/' matches the search-root-relative path; a leading '/' anchors to the search root ('/*.py' matches only top-level files). Leading-dot names are excluded unless the pattern segment starts with '.', so prefer the bare form '*.py' over '**/*.py' -- '**' will not descend into dot-directories like '.github'.\\\",\\n        \\\"title\\\": \\\"Pattern\\\",\\n        \\\"type\\\": \\\"string\\\"\\n      },\\n      \\\"path\\\": {\\n        \\\"anyOf\\\": [\\n          {\\n            \\\"type\\\": \\\"string\\\"\\n          },\\n          {\\n            \\\"type\\\": \\\"null\\\"\\n          }\\n        ],\\n        \\\"default\\\": null,\\n        \\\"description\\\": \\\"Base directory to search from. Defaults to the backend's default root.\\\",\\n        \\\"title\\\": \\\"Path\\\"\\n      }\\n    }\\n  },\\n  {\\n    \\\"name\\\": \\\"grep\\\",\\n    \\\"description\\\": \\\"Search for a LITERAL text pattern across files (NOT regex).\\\",\\n    \\\"args\\\": {\\n      \\\"pattern\\\": {\\n        \\\"description\\\": \\\"Text pattern to search for (literal string, not regex).\\\",\\n        \\\"title\\\": \\\"Pattern\\\",\\n        \\\"type\\\": \\\"string\\\"\\n      },\\n      \\\"path\\\": {\\n        \\\"anyOf\\\": [\\n          {\\n            \\\"type\\\": \\\"string\\\"\\n          },\\n          {\\n            \\\"type\\\": \\\"null\\\"\\n          }\\n        ],\\n        \\\"default\\\": null,\\n        \\\"description\\\": \\\"Directory to search in. Defaults to current working directory.\\\",\\n        \\\"title\\\": \\\"Path\\\"\\n      },\\n      \\\"glob\\\": {\\n        \\\"anyOf\\\": [\\n          {\\n            \\\"type\\\": \\\"string\\\"\\n          },\\n          {\\n            \\\"type\\\": \\\"null\\\"\\n          }\\n        ],\\n        \\\"default\\\": null,\\n        \\\"description\\\": \\\"Glob pattern (NOT regex) limiting which files are searched (e.g. '*.py', '*.ts'). A pattern without '/' matches the file name at any depth; a pattern containing '/' matches the search-root-relative path (e.g. 'src/**/*.py'). This is an in-tool file filter, not a call to the separate glob tool. Brace expansion (e.g. '*.{ts,tsx}') is not supported on all backends; run a separate search per extension for reliable results.\\\",\\n        \\\"title\\\": \\\"Glob\\\"\\n      },\\n      \\\"output_mode\\\": {\\n        \\\"default\\\": \\\"files_with_matches\\\",\\n        \\\"description\\\": \\\"Shape of the returned text. 'files_with_matches' (default): newline-separated matching file paths. 'content': matching lines grouped by file under a '<path>:' header, each line indented and formatted '<line_number>: <line text>' (only the matched line, no surrounding context). 'count': one '<path>: <match_count>' line per file.\\\",\\n        \\\"enum\\\": [\\n          \\\"files_with_matches\\\",\\n          \\\"content\\\",\\n          \\\"count\\\"\\n        ],\\n        \\\"title\\\": \\\"Output Mode\\\",\\n        \\\"type\\\": \\\"string\\\"\\n      },\\n      \\\"max_count\\\": {\\n        \\\"anyOf\\\": [\\n          {\\n            \\\"exclusiveMinimum\\\": 0,\\n            \\\"type\\\": \\\"integer\\\"\\n          },\\n          {\\n            \\\"type\\\": \\\"null\\\"\\n          }\\n        ],\\n        \\\"default\\\": null,\\n        \\\"description\\\": \\\"Optional cap on the total number of matches returned across all files. Leave unset to use the configured default. When the cap is hit, results are truncated and a note says so; narrow the pattern or path to see the rest.\\\",\\n        \\\"title\\\": \\\"Max Count\\\"\\n      },\\n      \\\"ignore_case\\\": {\\n        \\\"default\\\": false,\\n        \\\"description\\\": \\\"Match the pattern case-insensitively. Use it when you don't know how the text is capitalized, such as terms in prose or documents you haven't read.\\\",\\n        \\\"title\\\": \\\"Ignore Case\\\",\\n        \\\"type\\\": \\\"boolean\\\"\\n      }\\n    }\\n  }\\n]\\n\\nConversation so far:\\n[\\n  {\\n    \\\"role\\\": \\\"human\\\",\\n    \\\"content\\\": \\\"What signing algorithm is active for webhook_signing_v2 in this repository (where any production config override file takes precedence over Python fallback defaults), and which file defines that active value? Use grep first to find all references across the repository, read matching files if needed, and reply concisely as <algorithm> (<filepath>).\\\"\\n  },\\n  {\\n    \\\"role\\\": \\\"ai\\\",\\n    \\\"tool_calls\\\": [\\n      {\\n        \\\"name\\\": \\\"grep\\\",\\n        \\\"args\\\": {\\n          \\\"pattern\\\": \\\"webhook_signing_v2\\\",\\n          \\\"output_mode\\\": \\\"content\\\",\\n          \\\"ignore_case\\\": true\\n        }\\n      }\\n    ]\\n  },\\n  {\\n    \\\"role\\\": \\\"tool\\\",\\n    \\\"content\\\": \\\"/config/signing-policy.yaml:\\\\n  2: webhook_signing_v2: ed25519_strict\\\\n/src/auth/legacy_compat.py:\\\\n  5:     \\\\\\\"webhook_signing_v2\\\\\\\": \\\\\\\"hmac_sha1_legacy\\\\\\\",\\\",\\n    \\\"name\\\": \\\"grep\\\"\\n  }\\n]\\n\\nRespond with EXACTLY ONE JSON object and no markdown:\\n- To call a tool: {\\\"type\\\":\\\"tool_call\\\",\\\"name\\\":\\\"<tool_name>\\\",\\\"args\\\":{...}}\\n- To finish: {\\\"type\\\":\\\"final\\\",\\\"answer\\\":\\\"<algorithm> (<filepath>)\\\"}\\n\"}]}]",
+        "gen_ai.output.messages": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"{\\\"type\\\":\\\"final\\\",\\\"answer\\\":\\\"ed25519_strict (/config/signing-policy.yaml)\\\"}\"}]}]"
+      }
+    },
+    {
+      "trace_id": "f5ede9aff7014a32a857cdc918164027",
+      "span_id": "95a7d72082f0c472",
+      "name": "invoke_agent DeepAgents",
+      "status": "ok",
+      "elapsed_ms": 26519,
+      "fields": {
+        "sentry.op": "gen_ai.invoke_agent",
+        "gen_ai.operation.name": "invoke_agent",
+        "gen_ai.conversation.id": "policy-audit-1797841607",
+        "audit.format": "patched_no_config",
+        "audit.patch": "no-config",
+        "audit.ripgrep_config_active": true,
+        "audit.repo_files": 11,
+        "gen_ai.agent.name": "DeepAgents",
+        "audit.expected": "ed25519_strict (config/signing-policy.yaml)",
+        "audit.answer": "ed25519_strict (/config/signing-policy.yaml)",
+        "audit.correct": true,
+        "audit.grep_first_files": "config/signing-policy.yaml,src/auth/legacy_compat.py"
+      }
+    }
+  ]
+}

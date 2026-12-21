@@ -42,3 +42,29 @@ for r in run['results']:
  assert reply.strip().strip(chr(96)).removeprefix('/')==r['answer']==root['fields']['audit.answer']
  assert r['answer'] in calls[-1]['gen_ai.input.messages']
  assert r['seen']==[r['answer']]
+
+# Autonomous 10-file repo audit (policy-audit-1797841607)
+auto_live=read('autonomous_live')
+auto_obs=read('autonomous_observed')
+assert auto_obs['conversation_id']=='policy-audit-1797841607'
+assert auto_obs['trace_id']=='f5ede9aff7014a32a857cdc918164027'
+assert len(auto_live['spans'])==14
+assert all(s['fields']['gen_ai.conversation.id']=='policy-audit-1797841607' for s in auto_live['spans'])
+assert all(s['fields']['audit.ripgrep_config_active'] is True for s in auto_live['spans'])
+by_prefix={s['span_id'][:8]:s for s in auto_live['spans']}
+for pfx,exp in auto_obs['spans'].items():
+ s=by_prefix[pfx]
+ assert s['fields']['sentry.op']=='gen_ai.'+exp['operation']
+ assert s['fields']['audit.format']==exp['audit.format']
+unp,pat=auto_live['results']
+assert unp['mode']=='unpatched_deepagents' and pat['mode']=='patched_no_config'
+assert unp['ripgrep_config_active'] is True and pat['ripgrep_config_active'] is True
+assert len(unp['turns'])==5 and len(unp['tool_events'])==4
+assert len(pat['turns'])==2 and len(pat['tool_events'])==1
+unp_tok=sum(t['usage']['input_tokens']+t['usage']['output_tokens'] for t in unp['turns'])
+pat_tok=sum(t['usage']['input_tokens']+t['usage']['output_tokens'] for t in pat['turns'])
+assert unp_tok==90300 and pat_tok==36302
+assert unp_tok-pat_tok==53998
+assert unp['tool_events'][0]['hits']==1 and pat['tool_events'][0]['hits']==2
+assert unp['answer']==pat['answer']=='ed25519_strict (/config/signing-policy.yaml)'
+print('autonomous policy-audit-1797841607 verified:',unp_tok,'->',pat_tok,'tokens (-59.8%)')
